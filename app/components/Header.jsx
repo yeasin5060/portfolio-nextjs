@@ -122,7 +122,7 @@ const Header = () => {
 
           {/* Download Resume Button */}
           <a
-            href='https://drive.google.com/file/d/1HEGBrN0trJYoi6NU7m3reJeZJbfZ2K8R/view?usp=sharing'
+            href='https://drive.google.com/uc?export=download&id=15PgF_EXsD-rC2hGAxMcv-P19SB5nV_II'
             target='_blank'
             rel='noopener noreferrer'
             className='px-7 py-3.5 border border-sky-300 dark:border-white/15 hover:border-cyan-400 bg-white/70 dark:bg-slate-900/60 hover:bg-sky-50 dark:hover:bg-slate-800 text-gray-900 dark:text-white font-medium rounded-full flex items-center gap-2.5 backdrop-blur-md shadow-sm transition-all text-sm sm:text-base hover:-translate-y-0.5'
