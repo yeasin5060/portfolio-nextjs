@@ -102,3 +102,149 @@ html.dark { color-scheme: dark; }
 .fontOvo {
   font-family: Ovo, serif;
 }
+
+.code-glyph {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@keyframes ambient-drift-a {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-46%, 28px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) scale(1.05);
+  }
+}
+
+@keyframes glyph-float {
+  0% {
+    transform: translate3d(0, 28px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -110px, 0) rotate(4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes grid-scan {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fiber-stream {
+  0% {
+    transform: translate3d(0, -35vh, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aura-morph {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-44%, 24px, 0) scale(1.07) rotate(3deg);
+  }
+  66% {
+    transform: translate3d(-55%, -14px, 0) scale(0.97) rotate(-2deg);
+  }
+}
+
+.animate-ambient-a {
+  animation: aura-morph 20s ease-in-out infinite;
+}
+
+.animate-ambient-b {
+  animation: ambient-drift-b 24s ease-in-out infinite;
+}
+
+.animate-ambient-c {
+  animation: ambient-drift-c 22s ease-in-out infinite;
+}
+
+.animate-glyph-float {
+  animation: glyph-float var(--glyph-dur, 18s) ease-in-out infinite;
+  animation-delay: var(--glyph-delay, 0s);
+}
+
+.animate-grid-scan {
+  animation: grid-scan 12s linear infinite;
+}
+
+.animate-fiber-stream {
+  animation: fiber-stream var(--stream-dur, 9s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--stream-delay, 0s);
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 90s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 65s linear infinite;
+}
