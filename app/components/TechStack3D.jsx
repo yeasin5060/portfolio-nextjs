@@ -190,8 +190,8 @@ const TechStack3D = () => {
 
   return (
     <section id='skills' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
-      {/* Background ambient lighting */}
-      <div className='pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-cyan-500/10 via-blue-500/10 to-teal-400/5 blur-3xl rounded-full -z-10' />
+      {/* Subtle background ambient depth */}
+      <div className='pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-sky-500/[0.045] via-indigo-500/[0.035] to-transparent blur-3xl rounded-full -z-10' />
 
       {/* Header */}
       <div className='text-center max-w-3xl mx-auto mb-12 sm:mb-16'>
@@ -228,7 +228,7 @@ const TechStack3D = () => {
         {/* View Mode & Filter Controls */}
         <div className='flex flex-wrap items-center justify-center gap-3 mt-8'>
           {/* Category Tabs */}
-          <div className='inline-flex p-1 rounded-full border border-sky-200 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md shadow-sm'>
+          <div className='inline-flex p-1 rounded-full border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/65 backdrop-blur-md shadow-sm'>
             {techStackCategories.map((cat) => (
               <button
                 key={cat}
@@ -245,7 +245,7 @@ const TechStack3D = () => {
           </div>
 
           {/* 3D vs Grid Toggle */}
-          <div className='inline-flex p-1 rounded-full border border-sky-200 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md shadow-sm'>
+          <div className='inline-flex p-1 rounded-full border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/65 backdrop-blur-md shadow-sm'>
             <button
               onClick={() => setViewMode('sphere')}
               className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all ${
@@ -288,7 +288,7 @@ const TechStack3D = () => {
             onMouseLeave={() => {
               isHoveredRef.current = false
             }}
-            className={`lg:col-span-8 relative h-[440px] sm:h-[500px] flex items-center justify-center select-none rounded-3xl border border-sky-200/60 dark:border-cyan-500/15 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-2xl overflow-hidden touch-none ${
+            className={`lg:col-span-8 relative h-[440px] sm:h-[500px] flex items-center justify-center select-none rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-slate-900/50 backdrop-blur-xl shadow-lg overflow-hidden touch-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
@@ -368,7 +368,7 @@ const TechStack3D = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.25 }}
-                  className='p-6 sm:p-7 rounded-3xl border border-sky-200 dark:border-cyan-500/20 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-xl relative overflow-hidden'
+                  className='p-6 sm:p-7 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg relative overflow-hidden'
                 >
                   {/* Accent Top Border Glow */}
                   <div
@@ -402,7 +402,7 @@ const TechStack3D = () => {
                     {activeTech.description}
                   </p>
 
-                  <div className='flex items-center justify-between pt-4 border-t border-sky-100 dark:border-white/10 text-xs'>
+                  <div className='flex items-center justify-between pt-4 border-t border-slate-100 dark:border-white/[0.07] text-xs'>
                     <span className='text-gray-500 dark:text-gray-400'>Production Readiness</span>
                     <span className='font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5'>
                       <span className='w-2 h-2 rounded-full bg-emerald-500' /> Verified Skill
@@ -429,7 +429,7 @@ const TechStack3D = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.03 }}
               whileHover={{ y: -6, scale: 1.02 }}
-              className='p-4 rounded-2xl border border-sky-200 dark:border-cyan-500/15 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all cursor-pointer flex flex-col items-center text-center group'
+              className='p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-md shadow-sm hover:shadow-lg hover:border-cyan-400 transition-all cursor-pointer flex flex-col items-center text-center group'
             >
               <div className='w-12 h-12 rounded-xl p-2.5 flex items-center justify-center bg-gray-100 dark:bg-slate-800/60 group-hover:scale-110 transition-transform mb-3'>
                 {tech.icon}

@@ -13,9 +13,9 @@ const Footer = () => {
   }
 
   return (
-    <footer className='border-t border-sky-200/80 dark:border-white/10 bg-white/40 dark:bg-slate-950/60 backdrop-blur-xl relative overflow-hidden'>
+    <footer className='border-t border-slate-200/80 dark:border-white/[0.07] bg-white/70 dark:bg-[#070a12]/80 backdrop-blur-xl relative overflow-hidden'>
       <div className='max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16'>
-        <div className='flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-sky-100 dark:border-white/5'>
+        <div className='flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-slate-200/70 dark:border-white/[0.06]'>
           {/* Brand */}
           <div className='text-center md:text-left'>
             <Link href='#top' className='inline-block mb-2'>
@@ -40,7 +40,7 @@ const Footer = () => {
           {/* Back to top button */}
           <button
             onClick={scrollToTop}
-            className='p-3 rounded-full border border-sky-200 dark:border-white/10 hover:border-cyan-400 bg-white/80 dark:bg-slate-900 text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition-all shadow-sm'
+            className='p-3 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-400 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-cyan-500 transition-all shadow-sm'
             title='Scroll to top'
             aria-label='Back to top of page'
           >

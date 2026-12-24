@@ -41,17 +41,16 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col text-gray-900 dark:text-white relative">
-        {/* Luminous Ambient Background Mesh for Light & Dark Modes */}
+      <body className="min-h-full flex flex-col text-slate-900 dark:text-slate-50 relative">
+        {/* Refined Architectural Background Mesh for Light & Dark Modes */}
         <div aria-hidden="true" className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-          {/* Soft radiant pastel aura blooms in light mode */}
-          <div className="absolute top-[-5%] left-[10%] w-[650px] h-[650px] bg-gradient-to-br from-cyan-400/20 via-sky-300/15 to-transparent rounded-full blur-[140px] dark:opacity-20" />
-          <div className="absolute top-[28%] right-[-8%] w-[550px] h-[550px] bg-gradient-to-bl from-indigo-400/18 via-blue-300/12 to-transparent rounded-full blur-[140px] dark:opacity-25" />
-          <div className="absolute top-[60%] left-[-5%] w-[600px] h-[600px] bg-gradient-to-tr from-sky-400/16 via-teal-300/12 to-transparent rounded-full blur-[150px] dark:opacity-20" />
-          <div className="absolute bottom-[-10%] right-[15%] w-[650px] h-[650px] bg-gradient-to-tl from-cyan-400/18 via-indigo-300/12 to-transparent rounded-full blur-[150px] dark:opacity-25" />
-          
-          {/* Ultra-fine architectural tech dot grid */}
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(2,132,199,0.14)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_65%,transparent_100%)] opacity-70 dark:opacity-25" />
+          {/* Subtle top atmospheric light & restrained side depth */}
+          <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[900px] h-[480px] bg-gradient-to-b from-sky-400/[0.08] via-indigo-400/[0.03] to-transparent rounded-full blur-[120px] dark:from-sky-400/[0.10] dark:via-indigo-500/[0.05]" />
+          <div className="absolute top-[38%] -right-40 w-[520px] h-[520px] bg-gradient-to-bl from-indigo-400/[0.045] to-transparent rounded-full blur-[140px] dark:from-indigo-500/[0.06]" />
+          <div className="absolute bottom-[-12%] -left-32 w-[560px] h-[560px] bg-gradient-to-tr from-slate-400/[0.06] via-cyan-400/[0.03] to-transparent rounded-full blur-[140px] dark:from-cyan-500/[0.05]" />
+
+          {/* Ultra-fine neutral architectural dot grid */}
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.06)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(148,163,184,0.08)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_55%,transparent_100%)]" />
         </div>
         {children}
       </body>

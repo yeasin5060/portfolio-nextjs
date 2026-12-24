@@ -41,8 +41,8 @@ const Services = () => {
 
   return (
     <section id='services' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
-      {/* Background ambient lighting */}
-      <div className='pointer-events-none absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-cyan-500/5 blur-3xl rounded-full -z-10' />
+      {/* Subtle background ambient depth */}
+      <div className='pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[420px] bg-slate-400/[0.05] dark:bg-indigo-400/[0.035] blur-3xl rounded-full -z-10' />
 
       {/* Header */}
       <div className='text-center max-w-3xl mx-auto mb-16'>
@@ -50,7 +50,7 @@ const Services = () => {
           initial={{ opacity: 0, y: -15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-300/40 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md text-cyan-600 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4'
+          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-slate-900/70 backdrop-blur-md text-cyan-700 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4 shadow-sm'
         >
           <span>🛠️</span>
           <span>Core Capabilities</span>
@@ -87,7 +87,7 @@ const Services = () => {
             viewport={{ once: true }}
             transition={{ delay: index * 0.12 }}
             whileHover={{ y: -8 }}
-            className='group p-7 sm:p-8 rounded-3xl border border-sky-200/80 dark:border-cyan-500/15 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-lg hover:shadow-2xl hover:border-cyan-400 transition-all flex flex-col justify-between relative overflow-hidden'
+            className='group p-7 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col justify-between relative overflow-hidden'
           >
             {/* Top Glow bar */}
             <div className='absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity' />
@@ -97,7 +97,7 @@ const Services = () => {
                 <div className='w-13 h-13 rounded-2xl bg-cyan-400/10 dark:bg-cyan-400/15 text-2xl flex items-center justify-center group-hover:scale-110 transition-transform'>
                   {service.icon}
                 </div>
-                <span className='px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 border border-sky-200 dark:border-white/5'>
+                <span className='px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 border border-slate-200/70 dark:border-white/[0.06]'>
                   {service.tag}
                 </span>
               </div>
@@ -112,11 +112,11 @@ const Services = () => {
             </div>
 
             <div>
-              <div className='flex flex-wrap gap-2 pt-4 border-t border-sky-100 dark:border-white/10'>
+              <div className='flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-white/[0.07]'>
                 {service.technologies.map(t => (
                   <span
                     key={t}
-                    className='px-2.5 py-1 rounded-lg text-[11px] font-medium bg-sky-50 dark:bg-slate-800/80 text-gray-700 dark:text-gray-300 border border-sky-200/50 dark:border-white/5'
+                    className='px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/[0.06]'
                   >
                     {t}
                   </span>

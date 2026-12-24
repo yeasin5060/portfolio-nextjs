@@ -53,8 +53,8 @@ const About = () => {
 
   return (
     <section id='about' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
-      {/* Background radial accent */}
-      <div className='pointer-events-none absolute top-1/3 right-0 w-[500px] h-[500px] bg-blue-500/5 blur-3xl rounded-full -z-10' />
+      {/* Subtle background radial depth */}
+      <div className='pointer-events-none absolute top-1/3 right-0 w-[480px] h-[480px] bg-slate-400/[0.05] dark:bg-sky-400/[0.035] blur-3xl rounded-full -z-10' />
 
       {/* Section Header */}
       <div className='text-center max-w-3xl mx-auto mb-16'>
@@ -62,7 +62,7 @@ const About = () => {
           initial={{ opacity: 0, y: -15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-300/40 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md text-cyan-600 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4'
+          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-slate-900/70 backdrop-blur-md text-cyan-700 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4 shadow-sm'
         >
           <span>👤</span>
           <span>Engineering Journey</span>
@@ -99,7 +99,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
             whileHover={{ y: -5 }}
-            className='p-6 rounded-3xl border border-sky-200/80 dark:border-cyan-500/20 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-lg relative overflow-hidden group'
+            className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-lg relative overflow-hidden group transition-shadow'
           >
             <div className='absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 group-hover:bg-cyan-500/10 rounded-full blur-xl transition-all' />
             <div className='text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 dark:from-blue-400 dark:via-cyan-300 dark:to-teal-300 mb-1'>
@@ -125,7 +125,7 @@ const About = () => {
           transition={{ duration: 0.7 }}
           className='lg:col-span-6 flex flex-col gap-6'
         >
-          <div className='relative rounded-3xl p-6 sm:p-8 border border-sky-200/80 dark:border-cyan-500/20 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-xl'>
+          <div className='relative rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm'>
             <div className='flex items-center gap-4 mb-6'>
               <div className='relative w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-cyan-400/80 shadow-md'>
                 <Image
@@ -175,7 +175,7 @@ const About = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.12 }}
               whileHover={{ x: 6 }}
-              className='p-5 rounded-2xl border border-sky-200/60 dark:border-white/10 bg-white/60 dark:bg-slate-900/50 backdrop-blur-md shadow-sm hover:border-cyan-400/60 transition-all flex items-start gap-4'
+              className='p-5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-slate-900/55 backdrop-blur-md shadow-sm hover:border-cyan-400/60 transition-all flex items-start gap-4'
             >
               <div className='text-2xl p-2.5 rounded-xl bg-cyan-400/10 text-cyan-600 dark:text-cyan-300 flex-shrink-0'>
                 {pillar.icon}
@@ -209,7 +209,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.15 }}
-              className='p-6 rounded-3xl border border-sky-200/80 dark:border-cyan-500/15 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md shadow-md relative'
+              className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-md shadow-sm relative'
             >
               <span className='inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-400/15 text-cyan-600 dark:text-cyan-300 mb-3'>
                 {edu.duration}
@@ -223,7 +223,7 @@ const About = () => {
               <p className='text-xs text-gray-500 dark:text-gray-400 mb-3'>
                 {edu.location}
               </p>
-              <p className='text-xs text-gray-600 dark:text-gray-400 leading-relaxed border-t border-sky-100 dark:border-white/10 pt-3'>
+              <p className='text-xs text-gray-600 dark:text-gray-400 leading-relaxed border-t border-slate-100 dark:border-white/[0.07] pt-3'>
                 {edu.highlight}
               </p>
             </motion.div>

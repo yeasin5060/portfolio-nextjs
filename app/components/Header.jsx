@@ -27,20 +27,20 @@ const Header = () => {
 
   return (
     <section id='top' className='relative isolate w-full max-w-7xl mx-auto min-h-[94svh] px-5 sm:px-8 lg:px-12 pt-32 pb-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14 overflow-hidden'>
-      {/* Dynamic Animated Ambient Background Glows */}
+      {/* Subtle Ambient Background Depth */}
       <motion.div
         aria-hidden='true'
-        animate={{ y: [0, -20, 0], x: [0, 16, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className='pointer-events-none absolute top-[15%] left-[2%] -z-10 h-80 w-80 rounded-full bg-cyan-500/15 dark:bg-cyan-500/20 blur-[100px]'
-      />
-      <motion.div
-        aria-hidden='true'
-        animate={{ y: [0, 24, 0], x: [0, -18, 0], scale: [1, 1.15, 1] }}
+        animate={{ y: [0, -16, 0], x: [0, 12, 0], scale: [1, 1.06, 1] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className='pointer-events-none absolute bottom-[10%] right-[5%] -z-10 h-96 w-96 rounded-full bg-blue-600/15 dark:bg-blue-500/20 blur-[120px]'
+        className='pointer-events-none absolute top-[14%] left-[2%] -z-10 h-80 w-80 rounded-full bg-sky-500/[0.06] dark:bg-sky-400/[0.07] blur-[110px]'
       />
-      <div className='pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]' />
+      <motion.div
+        aria-hidden='true'
+        animate={{ y: [0, 18, 0], x: [0, -14, 0], scale: [1, 1.08, 1] }}
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        className='pointer-events-none absolute bottom-[10%] right-[5%] -z-10 h-96 w-96 rounded-full bg-indigo-500/[0.05] dark:bg-indigo-400/[0.07] blur-[130px]'
+      />
+      <div className='pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#0f172a08_1px,transparent_1px),linear-gradient(to_bottom,#0f172a08_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_65%,transparent_100%)]' />
 
       {/* Left Column: Bio & Calls to Action */}
       <div className='flex-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 z-10 max-w-2xl'>
@@ -125,7 +125,7 @@ const Header = () => {
             href='https://drive.google.com/uc?export=download&id=15PgF_EXsD-rC2hGAxMcv-P19SB5nV_II'
             target='_blank'
             rel='noopener noreferrer'
-            className='px-7 py-3.5 border border-sky-300 dark:border-white/15 hover:border-cyan-400 bg-white/70 dark:bg-slate-900/60 hover:bg-sky-50 dark:hover:bg-slate-800 text-gray-900 dark:text-white font-medium rounded-full flex items-center gap-2.5 backdrop-blur-md shadow-sm transition-all text-sm sm:text-base hover:-translate-y-0.5'
+            className='px-7 py-3.5 border border-slate-300 dark:border-white/15 hover:border-cyan-400 bg-white/85 dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-medium rounded-full flex items-center gap-2.5 backdrop-blur-md shadow-sm transition-all text-sm sm:text-base hover:-translate-y-0.5'
           >
             <Image className='w-4 h-4' src={assets.download_icon} alt='' />
             <span>Download Resume</span>
@@ -134,7 +134,7 @@ const Header = () => {
           {/* Quick Copy Email */}
           <button
             onClick={copyEmail}
-            className='px-4 py-3.5 rounded-full border border-sky-200 dark:border-white/10 bg-white/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-gray-600 dark:text-gray-300 flex items-center gap-2 transition-all'
+            className='px-4 py-3.5 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/55 hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 transition-all shadow-sm'
             title='Copy email address'
           >
             <span>{copiedEmail ? '✓ Copied!' : '📋 Copy Email'}</span>
@@ -154,7 +154,7 @@ const Header = () => {
             href='https://github.com/yeasin5060'
             target='_blank'
             rel='noreferrer'
-            className='flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-sky-200 dark:border-white/10 hover:border-cyan-400 dark:hover:border-cyan-400/60 bg-white/60 dark:bg-slate-900/50 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors shadow-sm'
+            className='flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-400 dark:hover:border-cyan-400/60 bg-white/80 dark:bg-slate-900/60 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors shadow-sm'
           >
             <svg viewBox='0 0 24 24' className='w-4 h-4 fill-current'>
               <path d='M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z'/>
@@ -166,7 +166,7 @@ const Header = () => {
             href='https://www.linkedin.com/in/yeasin-munshi-aa7467288/'
             target='_blank'
             rel='noreferrer'
-            className='flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-sky-200 dark:border-white/10 hover:border-cyan-400 dark:hover:border-cyan-400/60 bg-white/60 dark:bg-slate-900/50 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors shadow-sm'
+            className='flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-400 dark:hover:border-cyan-400/60 bg-white/80 dark:bg-slate-900/60 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors shadow-sm'
           >
             <svg viewBox='0 0 24 24' className='w-4 h-4 fill-current'>
               <path d='M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z'/>

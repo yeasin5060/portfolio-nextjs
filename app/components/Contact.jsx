@@ -59,8 +59,8 @@ const Contact = () => {
 
   return (
     <section id='contact' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
-      {/* Background Glows */}
-      <div className='pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-cyan-500/10 via-blue-500/10 to-teal-400/5 blur-3xl rounded-full -z-10' />
+      {/* Subtle background ambient depth */}
+      <div className='pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-sky-500/[0.045] via-indigo-500/[0.035] to-transparent blur-3xl rounded-full -z-10' />
 
       {/* Header */}
       <div className='text-center max-w-3xl mx-auto mb-16'>
@@ -68,7 +68,7 @@ const Contact = () => {
           initial={{ opacity: 0, y: -15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-300/40 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md text-cyan-600 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4'
+          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-slate-900/70 backdrop-blur-md text-cyan-700 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4 shadow-sm'
         >
           <span>📬</span>
           <span>Get in Touch</span>
@@ -104,14 +104,14 @@ const Contact = () => {
           className='lg:col-span-5 flex flex-col gap-5'
         >
           {/* Email Direct Card */}
-          <div className='p-6 rounded-3xl border border-sky-200/80 dark:border-cyan-500/20 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-lg relative overflow-hidden'>
+          <div className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm relative overflow-hidden'>
             <div className='flex items-center justify-between mb-4'>
               <span className='text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300'>
                 Direct Email
               </span>
               <button
                 onClick={copyEmail}
-                className='text-xs px-2.5 py-1 rounded-full border border-sky-200 dark:border-white/10 bg-sky-50 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-cyan-500 transition-colors'
+                className='text-xs px-2.5 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-500 transition-colors'
               >
                 {copiedEmail ? '✓ Copied!' : 'Copy'}
               </button>
@@ -128,7 +128,7 @@ const Contact = () => {
           </div>
 
           {/* Social Profiles Card */}
-          <div className='p-6 rounded-3xl border border-sky-200/80 dark:border-cyan-500/20 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-lg'>
+          <div className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm'>
             <h3 className='text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-4'>
               Professional Profiles
             </h3>
@@ -137,7 +137,7 @@ const Contact = () => {
                 href='https://github.com/yeasin5060'
                 target='_blank'
                 rel='noreferrer'
-                className='flex items-center justify-between p-3.5 rounded-2xl border border-sky-200/60 dark:border-white/10 bg-sky-50/50 dark:bg-slate-800/40 hover:border-cyan-400 dark:hover:border-cyan-400/50 transition-all group'
+                className='flex items-center justify-between p-3.5 rounded-2xl border border-slate-200/70 dark:border-white/[0.08] bg-slate-50/80 dark:bg-slate-800/45 hover:border-cyan-400 dark:hover:border-cyan-400/50 transition-all group'
               >
                 <div className='flex items-center gap-3'>
                   <div className='w-9 h-9 rounded-xl bg-gray-900 text-white flex items-center justify-center'>
@@ -159,7 +159,7 @@ const Contact = () => {
                 href='https://www.linkedin.com/in/yeasin-munshi-aa7467288/'
                 target='_blank'
                 rel='noreferrer'
-                className='flex items-center justify-between p-3.5 rounded-2xl border border-sky-200/60 dark:border-white/10 bg-sky-50/50 dark:bg-slate-800/40 hover:border-cyan-400 dark:hover:border-cyan-400/50 transition-all group'
+                className='flex items-center justify-between p-3.5 rounded-2xl border border-slate-200/70 dark:border-white/[0.08] bg-slate-50/80 dark:bg-slate-800/45 hover:border-cyan-400 dark:hover:border-cyan-400/50 transition-all group'
               >
                 <div className='flex items-center gap-3'>
                   <div className='w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center'>
@@ -180,7 +180,7 @@ const Contact = () => {
           </div>
 
           {/* Location Badge */}
-          <div className='p-5 rounded-3xl border border-sky-200/80 dark:border-white/10 bg-white/50 dark:bg-slate-900/40 backdrop-blur-md flex items-center gap-3'>
+          <div className='p-5 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-slate-900/50 backdrop-blur-md flex items-center gap-3 shadow-sm'>
             <span className='text-2xl'>📍</span>
             <div>
               <div className='text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold'>
@@ -202,7 +202,7 @@ const Contact = () => {
         >
           <form
             onSubmit={onSubmit}
-            className='p-7 sm:p-9 rounded-3xl border border-sky-200/80 dark:border-cyan-500/20 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-xl space-y-5'
+            className='p-7 sm:p-9 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm space-y-5'
           >
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
               <div>
@@ -214,7 +214,7 @@ const Contact = () => {
                   name='name'
                   required
                   placeholder='John Doe'
-                  className='w-full px-4 py-3.5 rounded-2xl border border-sky-200 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-white placeholder:text-gray-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
+                  className='w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
                 />
               </div>
 
@@ -227,7 +227,7 @@ const Contact = () => {
                   name='email'
                   required
                   placeholder='john@example.com'
-                  className='w-full px-4 py-3.5 rounded-2xl border border-sky-200 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-white placeholder:text-gray-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
+                  className='w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ const Contact = () => {
                 name='subject'
                 required
                 placeholder='Project Inquiry / Opportunity'
-                className='w-full px-4 py-3.5 rounded-2xl border border-sky-200 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-white placeholder:text-gray-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
+                className='w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
               />
             </div>
 
@@ -254,7 +254,7 @@ const Contact = () => {
                 required
                 rows='5'
                 placeholder='Tell me about your project, timeline, or requirements...'
-                className='w-full px-4 py-3.5 rounded-2xl border border-sky-200 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-white placeholder:text-gray-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all resize-y'
+                className='w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all resize-y'
               ></textarea>
             </div>
 

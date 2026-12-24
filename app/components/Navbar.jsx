@@ -64,9 +64,9 @@ const Navbar = () => {
     return (
         <>
             <nav
-                className={`w-full fixed px-5 lg:px-8 xl:px-[8%] flex items-center justify-between z-50 transition-all duration-300 text-gray-900 dark:text-white ${
+                className={`w-full fixed px-5 lg:px-8 xl:px-[8%] flex items-center justify-between z-50 transition-all duration-300 text-slate-900 dark:text-slate-50 ${
                     isScroll
-                        ? 'py-3.5 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.4)]'
+                        ? 'py-3.5 bg-white/82 dark:bg-[#090d16]/82 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/[0.06] shadow-[0_1px_20px_rgba(15,23,42,0.04)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.45)]'
                         : 'py-5 bg-transparent'
                 }`}
             >
@@ -76,7 +76,7 @@ const Navbar = () => {
                     </span>
                 </Link>
 
-                <ul className='hidden lg:flex items-center gap-6 xl:gap-8 rounded-full px-8 xl:px-10 py-2.5 shadow-sm backdrop-blur-md bg-white/70 dark:bg-slate-900/80 border border-sky-200/60 dark:border-white/10 text-sm font-medium'>
+                <ul className='hidden lg:flex items-center gap-6 xl:gap-8 rounded-full px-8 xl:px-10 py-2.5 shadow-sm backdrop-blur-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-white/[0.08] text-sm font-medium'>
                     <li>
                         <Link className='hover:text-cyan-500 transition-colors' href='#top'>Home</Link>
                     </li>
@@ -165,7 +165,7 @@ const Navbar = () => {
                 {/* Mobile Slide-in Drawer */}
                 <ul
                     id='mobile-navigation'
-                    className={`flex lg:hidden flex-col gap-6 px-8 py-16 fixed right-0 top-0 bottom-0 w-[min(20rem,85vw)] z-50 h-dvh shadow-2xl transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'} bg-white dark:bg-slate-950 text-gray-900 dark:text-white border-l border-sky-100 dark:border-white/10`}
+                    className={`flex lg:hidden flex-col gap-6 px-8 py-16 fixed right-0 top-0 bottom-0 w-[min(20rem,85vw)] z-50 h-dvh shadow-2xl transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'} bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-50 border-l border-slate-200 dark:border-white/[0.08]`}
                     aria-hidden={!isMenuOpen}
                     inert={!isMenuOpen}
                 >

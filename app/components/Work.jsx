@@ -174,8 +174,8 @@ const Work = () => {
 
   return (
     <section id='work' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
-      {/* Background glow */}
-      <div className='pointer-events-none absolute top-1/2 left-0 w-[500px] h-[500px] bg-cyan-500/5 blur-3xl rounded-full -z-10' />
+      {/* Subtle background ambient depth */}
+      <div className='pointer-events-none absolute top-1/2 left-0 w-[460px] h-[460px] bg-slate-400/[0.05] dark:bg-sky-400/[0.035] blur-3xl rounded-full -z-10' />
 
       {/* Header */}
       <div className='text-center max-w-3xl mx-auto mb-14'>
@@ -183,7 +183,7 @@ const Work = () => {
           initial={{ opacity: 0, y: -15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-300/40 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md text-cyan-600 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4'
+          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-slate-900/70 backdrop-blur-md text-cyan-700 dark:text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-4 shadow-sm'
         >
           <span>💼</span>
           <span>Selected Portfolio</span>
@@ -218,7 +218,7 @@ const Work = () => {
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
                 activeFilter === cat
                   ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/25'
-                  : 'bg-white/70 dark:bg-slate-900/60 text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-300 border border-sky-200 dark:border-white/10'
+                  : 'bg-white/85 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 border border-slate-200/80 dark:border-white/[0.08]'
               }`}
             >
               {cat}
@@ -242,7 +242,7 @@ const Work = () => {
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
               whileHover={{ y: -8 }}
-              className='group rounded-3xl border border-sky-200/80 dark:border-cyan-500/15 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl shadow-lg hover:shadow-2xl hover:border-cyan-400 transition-all flex flex-col overflow-hidden'
+              className='group rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col overflow-hidden'
             >
               {/* Project Image Banner */}
               <div className='relative w-full h-52 sm:h-56 bg-slate-950 overflow-hidden'>
@@ -280,7 +280,7 @@ const Work = () => {
                     {project.tech.map(t => (
                       <span
                         key={t}
-                        className='px-2.5 py-1 rounded-lg text-[11px] font-medium bg-sky-100/80 dark:bg-slate-800 text-gray-700 dark:text-gray-300 border border-sky-200/60 dark:border-white/5'
+                        className='px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/[0.06]'
                       >
                         {t}
                       </span>
@@ -288,7 +288,7 @@ const Work = () => {
                   </div>
 
                   {/* Action Links */}
-                  <div className='flex items-center gap-3 pt-4 border-t border-sky-100 dark:border-white/10'>
+                  <div className='flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-white/[0.07]'>
                     {project.link && (
                       <Link
                         href={project.link}
@@ -308,7 +308,7 @@ const Work = () => {
                         href={project.github}
                         target='_blank'
                         rel='noreferrer'
-                        className='p-2.5 rounded-xl border border-sky-200 dark:border-white/10 hover:border-cyan-400 bg-white/80 dark:bg-slate-800 text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors shadow-sm'
+                        className='p-2.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-cyan-400 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors shadow-sm'
                         title='GitHub Repository'
                         aria-label={`View ${project.title} on GitHub`}
                       >
@@ -336,7 +336,7 @@ const Work = () => {
           href='https://github.com/yeasin5060'
           target='_blank'
           rel='noreferrer'
-          className='inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-sky-300 dark:border-cyan-500/30 hover:border-cyan-400 bg-white/70 dark:bg-slate-900/60 hover:bg-sky-50 dark:hover:bg-slate-800 text-gray-900 dark:text-cyan-300 font-semibold text-sm shadow-md transition-all hover:-translate-y-0.5'
+          className='inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-slate-200 dark:border-white/12 hover:border-cyan-400 bg-white/85 dark:bg-slate-900/65 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-cyan-300 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5'
         >
           <span>More repositories on GitHub</span>
           <svg viewBox='0 0 24 24' className='w-4 h-4' fill='none' stroke='currentColor' strokeWidth='2.2' strokeLinecap='round'>
