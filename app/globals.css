@@ -8,10 +8,10 @@
 
 :root {
   color-scheme: light;
-  --page-light: #f8fafc;
-  --page-dark: #090d16;
+  --page-light: #f6f8fc;
+  --page-dark: #03050c;
   --surface-light: #ffffff;
-  --surface-dark: #0f1623;
+  --surface-dark: #0b1120;
 }
 
 html {
@@ -23,19 +23,15 @@ body {
   transition: background-color 300ms ease, color 300ms ease;
   background-color: var(--page-light);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(14, 165, 233, 0.065), transparent 70%),
-    radial-gradient(ellipse 60% 45% at 100% 20%, rgba(99, 102, 241, 0.04), transparent 70%),
-    linear-gradient(180deg, #f8fafc 0%, #f4f7fb 50%, #f8fafc 100%);
+    radial-gradient(ellipse 68% 48% at 50% 50%, rgba(186, 212, 245, 0.22), transparent 72%),
+    radial-gradient(ellipse 55% 40% at 25% 25%, rgba(199, 210, 254, 0.14), transparent 70%),
+    linear-gradient(180deg, #f8fafd 0%, #eef2f8 50%, #f6f8fc 100%);
   background-attachment: fixed;
 }
 
 html.dark body {
-  background-color: var(--page-dark);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.09), transparent 68%),
-    radial-gradient(ellipse 55% 40% at 95% 25%, rgba(99, 102, 241, 0.06), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 5% 85%, rgba(14, 165, 233, 0.045), transparent 70%),
-    linear-gradient(180deg, #090d16 0%, #0b111e 50%, #090d16 100%);
+  background-color: #020308;
+  background-image: linear-gradient(180deg, #010206 0%, #03060f 50%, #010206 100%);
   background-attachment: fixed;
 }
 
@@ -239,6 +235,62 @@ html.dark { color-scheme: dark; }
 .animate-fiber-stream {
   animation: fiber-stream var(--stream-dur, 9s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
   animation-delay: var(--stream-delay, 0s);
+}
+
+@keyframes milkyway-drift {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, 0) rotate(-24deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-48%, -52%, 0) rotate(-22.5deg) scale(1.05);
+  }
+}
+
+@keyframes cosmos-pan {
+  0%, 100% {
+    transform: scale(1.12) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.20) rotate(2.4deg);
+  }
+}
+
+.animate-cosmos-pan {
+  animation: cosmos-pan 42s ease-in-out infinite;
+}
+
+@keyframes nebula-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes nebula-breathe-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) scale(1.08);
+    opacity: 0.96;
+  }
+}
+
+.animate-milkyway-drift {
+  animation: milkyway-drift 30s ease-in-out infinite;
+}
+
+.animate-nebula-breathe {
+  animation: nebula-breathe 22s ease-in-out infinite;
+}
+
+.animate-nebula-breathe-alt {
+  animation: nebula-breathe-alt 26s ease-in-out infinite;
 }
 
 .animate-orbit-slow {
