@@ -24,40 +24,6 @@ const SPECTRAL_COLORS_LIGHT = [
 ]
 
 /**
- * Deterministic fast value noise for rich procedural NASA-style planet textures.
- */
-function hash2(x, y, seed) {
-  const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123
-  return n - Math.floor(n)
-}
-
-function noise2(x, y, seed) {
-  const ix = Math.floor(x)
-  const iy = Math.floor(y)
-  const fx = x - ix
-  const fy = y - iy
-  const ux = fx * fx * (3 - 2 * fx)
-  const uy = fy * fy * (3 - 2 * fy)
-  const a = hash2(ix, iy, seed)
-  const b = hash2(ix + 1, iy, seed)
-  const c = hash2(ix, iy + 1, seed)
-  const d = hash2(ix + 1, iy + 1, seed)
-  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy
-}
-
-function fbm2(x, y, seed) {
-  let v = 0
-  let amp = 0.5
-  let freq = 1
-  for (let i = 0; i < 4; i++) {
-    v += amp * noise2(x * freq, y * freq, seed + i * 19.3)
-    freq *= 2.02
-    amp *= 0.5
-  }
-  return v
-}
-
-/**
  * Generates a soft circular Gaussian PSF star sprite for photorealistic pinpoint stars
  * (no blocky square pixels, ultra-fast drawImage at 60fps).
  */
@@ -104,165 +70,15 @@ function createStarSprite(rgb, withSpikes = false) {
 }
 
 /**
- * Generates a high-DPI textured astronomical planet surface sprite (rendered once on startup).
- * Supports: jupiter, saturn, earth, mars, neptune, moon
- */
-function createPlanetTexture(kind) {
-  const size = 96
-  const half = size / 2
-  const r = half - 2
-  const off = document.createElement('canvas')
-  off.width = size
-  off.height = size
-  const octx = off.getContext('2d')
-  if (!octx) return off
-
-  const imgData = octx.createImageData(size, size)
-  const data = imgData.data
-  const seed = kind.charCodeAt(0) * 1.7 + kind.charCodeAt(1) * 3.1
-
-  for (let py = 0; py < size; py++) {
-    for (let px = 0; px < size; px++) {
-      const nx = (px - half) / r
-      const ny = (py - half) / r
-      const d2 = nx * nx + ny * ny
-      if (d2 > 1) continue
-
-      const nz = Math.sqrt(Math.max(0, 1 - d2))
-      // Spherical UV approximation
-      const lat = Math.asin(Math.max(-1, Math.min(1, ny))) / Math.PI + 0.5
-      const lon = Math.atan2(nx, nz) / Math.PI + 0.5
-
-      let cr = 180
-      let cg = 180
-      let cb = 180
-
-      if (kind === 'jupiter') {
-        const turb = (fbm2(lon * 5, lat * 12, seed) - 0.5) * 0.14
-        const band = Math.sin((lat + turb) * 28) * 0.5 + 0.5
-        const detail = fbm2(lon * 8 + turb * 3, lat * 18, seed + 7)
-        // Blend rich cream, warm ochre, burnt sienna & amber bands
-        cr = 152 + band * 78 + detail * 24
-        cg = 104 + band * 72 + detail * 22
-        cb = 72 + band * 52 + detail * 16
-        // Subtle Great Red Spot storm oval
-        const dx = (lon - 0.58) / 0.11
-        const dy = (lat - 0.62) / 0.055
-        const spot = Math.exp(-(dx * dx + dy * dy))
-        cr = cr * (1 - spot * 0.65) + 196 * spot * 0.65
-        cg = cg * (1 - spot * 0.65) + 84 * spot * 0.65
-        cb = cb * (1 - spot * 0.65) + 52 * spot * 0.65
-      } else if (kind === 'saturn') {
-        const turb = (fbm2(lon * 4, lat * 10, seed) - 0.5) * 0.06
-        const band = Math.sin((lat + turb) * 22) * 0.5 + 0.5
-        const polar = Math.abs(lat - 0.5) * 2
-        cr = 198 + band * 34 - polar * 28
-        cg = 178 + band * 28 - polar * 24
-        cb = 132 + band * 22 - polar * 18
-      } else if (kind === 'earth') {
-        const cont = fbm2(lon * 4.2, lat * 3.8, seed)
-        const clouds = Math.max(0, fbm2(lon * 6.5 + 3.2, lat * 5.5, seed + 17) - 0.54) * 2.2
-        const ice = Math.abs(lat - 0.5) > 0.41
-        if (ice) {
-          cr = 232; cg = 240; cb = 248
-        } else if (cont > 0.52) {
-          const elev = Math.min(1, (cont - 0.52) * 4.2)
-          cr = 44 + elev * 112
-          cg = 112 + elev * 58
-          cb = 58 + elev * 32
-        } else {
-          const depth = Math.min(1, cont * 1.9)
-          cr = 12 + depth * 20
-          cg = 52 + depth * 56
-          cb = 122 + depth * 72
-        }
-        // Soft cloud layer
-        const cAmt = Math.min(0.88, clouds)
-        cr = cr * (1 - cAmt) + 245 * cAmt
-        cg = cg * (1 - cAmt) + 249 * cAmt
-        cb = cb * (1 - cAmt) + 255 * cAmt
-      } else if (kind === 'mars') {
-        const terrain = fbm2(lon * 5.5, lat * 5.0, seed)
-        const maria = Math.max(0, fbm2(lon * 3.5 + 4, lat * 3.5, seed + 9) - 0.5)
-        const cap = Math.abs(lat - 0.5) > 0.44
-        if (cap) {
-          cr = 236; cg = 228; cb = 220
-        } else {
-          cr = 166 + terrain * 58 - maria * 56
-          cg = 78 + terrain * 36 - maria * 32
-          cb = 44 + terrain * 22 - maria * 18
-        }
-      } else if (kind === 'neptune') {
-        const turb = (fbm2(lon * 4.5, lat * 10, seed) - 0.5) * 0.1
-        const band = Math.sin((lat + turb) * 16) * 0.5 + 0.5
-        const cirrus = Math.max(0, fbm2(lon * 8, lat * 16, seed + 12) - 0.66) * 2.5
-        cr = 28 + band * 26 + cirrus * 140
-        cg = 76 + band * 52 + cirrus * 150
-        cb = 178 + band * 62 + cirrus * 75
-      } else {
-        // Cratered icy-silver rocky moon
-        const base = fbm2(lon * 6, lat * 6, seed)
-        const fine = fbm2(lon * 14, lat * 14, seed + 5)
-        const shade = 112 + base * 74 + (fine - 0.5) * 34
-        cr = shade * 0.98
-        cg = shade * 0.99
-        cb = shade * 1.03
-      }
-
-      // Subtle atmospheric Rayleigh edge scatter on sunlit curve
-      const edge = Math.pow(1 - nz, 2.2)
-      if (kind === 'earth' || kind === 'neptune') {
-        cr += edge * 42
-        cg += edge * 92
-        cb += edge * 145
-      } else if (kind === 'mars') {
-        cr += edge * 85
-        cg += edge * 36
-        cb += edge * 12
-      } else if (kind === 'jupiter' || kind === 'saturn') {
-        cr += edge * 38
-        cg += edge * 28
-        cb += edge * 10
-      }
-
-      const idx = (py * size + px) * 4
-      data[idx] = Math.max(0, Math.min(255, Math.round(cr)))
-      data[idx + 1] = Math.max(0, Math.min(255, Math.round(cg)))
-      data[idx + 2] = Math.max(0, Math.min(255, Math.round(cb)))
-      // Smooth anti-aliased edge
-      const dist = Math.sqrt(d2)
-      const alpha = dist > 0.96 ? Math.max(0, (1 - dist) / 0.04) : 1
-      data[idx + 3] = Math.round(alpha * 255)
-    }
-  }
-
-  octx.putImageData(imgData, 0, 0)
-  return off
-}
-
-const PLANET_SPECS = [
-  { kind: 'saturn', size: 11.5, ring: true, ringTilt: 0.42, ringOuter: 2.35, atmo: 'rgba(253, 224, 155, 0.32)' },
-  { kind: 'jupiter', size: 12.2, ring: false, atmo: 'rgba(251, 191, 114, 0.28)' },
-  { kind: 'earth', size: 9.2, ring: false, atmo: 'rgba(96, 165, 250, 0.48)' },
-  { kind: 'neptune', size: 9.8, ring: true, ringTilt: -0.35, ringOuter: 1.9, atmo: 'rgba(56, 189, 248, 0.42)' },
-  { kind: 'mars', size: 7.8, ring: false, atmo: 'rgba(251, 146, 60, 0.32)' },
-  { kind: 'moon', size: 6.2, ring: false, atmo: 'rgba(226, 232, 240, 0.20)' },
-]
-
-/**
- * AmbientBackground - Authentic Milky Way, Real Sagittarius A*, & Photorealistic Planets/Stars
+ * AmbientBackground - Authentic Milky Way, Real Sagittarius A*, & Photorealistic Spectral Stars
  * Features:
  * 1. Real top-down face-on NASA Milky Way photograph (public/milky-way-bg.jpg) smoothly rotating 360°
  * 2. Real Event Horizon Telescope-style Sagittarius A* (public/sgr-a-star.jpg) seamlessly composited
  *    at the center with solid #000000 Event Horizon shadow & ZERO blinking
- * 3. Pre-rendered high-DPI procedural NASA-style textured planets:
- *    - Saturn (multi-gap Cassini rings + back/front depth occlusion around planet!),
- *      Jupiter (swirled bands + Great Red Spot), Earth (continents + oceans + cloud layer + Rayleigh blue rim),
- *      Neptune, Mars, and cratered Exomoon
- *    - Real directional crescent lighting aimed at Sagittarius A* + smooth night-side shadow
- *    - Graceful tidal stretching ("spaghettification") & silent gravitational redshift fade
- * 4. Photorealistic Gaussian PSF stars using Harvard spectral temperatures (O/B/A/F/G/K)
+ * 3. Photorealistic Gaussian PSF stars using Harvard spectral temperatures (O/B/A/F/G/K)
  *    with optical 4-point diffraction spikes on hero stars (NO square pixels, NO harsh blinking)
+ * 4. Falling stars spiraling silently inward with gravitational redshift fade into Sagittarius A*
+ * 5. Calm deep-field outer stars & rare graceful shooting stars
  */
 const AmbientBackground = () => {
   const galaxyBoxRef = useRef(null)
@@ -295,19 +111,14 @@ const AmbientBackground = () => {
     let galaxySpin = 0
     let sgrSpin = 0
 
-    // Pre-render photorealistic star & planet sprites ONCE (ultra-smooth 60fps!)
+    // Pre-render photorealistic Gaussian PSF star sprites ONCE (ultra-smooth 60fps!)
     const darkStarSprites = SPECTRAL_COLORS_DARK.map((rgb) => createStarSprite(rgb, false))
     const darkHeroSprites = SPECTRAL_COLORS_DARK.map((rgb) => createStarSprite(rgb, true))
     const lightStarSprites = SPECTRAL_COLORS_LIGHT.map((rgb) => createStarSprite(rgb, false))
-    const planetTextures = {}
-    for (const spec of PLANET_SPECS) {
-      planetTextures[spec.kind] = createPlanetTexture(spec.kind)
-    }
 
     let bgStars = []
     let orbitStars = []
     let fallingStars = []
-    let activePlanets = []
     let meteors = []
     let nextMeteorAt = performance.now() + 3600 + Math.random() * 4400
 
@@ -326,24 +137,6 @@ const AmbientBackground = () => {
         radialSpeed: 0.25 + Math.random() * 0.34,
         size: 3.4 + Math.random() * 3.0,
         colorIdx: Math.floor(Math.random() * 4),
-        trail: [],
-      }
-    }
-
-    const createPlanetInstance = (specIdx, initialSpread = false) => {
-      const spec = PLANET_SPECS[specIdx % PLANET_SPECS.length]
-      const outer = Math.min(galaxySize * 0.37, Math.min(width, height) * 0.45)
-      const minStart = bhRadius * 2.35
-      const startR = initialSpread
-        ? minStart + Math.random() * (outer - minStart)
-        : outer * (0.86 + Math.random() * 0.16)
-      return {
-        spec,
-        r: startR,
-        angle: (specIdx / PLANET_SPECS.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.5,
-        radialSpeed: 0.11 + Math.random() * 0.08,
-        axialSpin: Math.random() * Math.PI * 2,
-        axialSpeed: (0.002 + Math.random() * 0.003) * (Math.random() < 0.5 ? 1 : -1),
         trail: [],
       }
     }
@@ -427,10 +220,6 @@ const AmbientBackground = () => {
       const fsCount = isMobile ? 7 : isTablet ? 11 : 15
       fallingStars = Array.from({ length: fsCount }, () => createFallingStar(true))
 
-      // 4. Photorealistic textured planets orbiting & spiraling inward into Sagittarius A*
-      const pCount = isMobile ? 3 : PLANET_SPECS.length
-      activePlanets = Array.from({ length: pCount }, (_, i) => createPlanetInstance(i, true))
-
       meteors = []
     }
 
@@ -471,121 +260,6 @@ const AmbientBackground = () => {
       initScene()
       updateProgress()
       if (reducedMotion) drawFrame(0)
-    }
-
-    const drawRingHalf = (pr, outerScale, backHalf, alpha) => {
-      const start = backHalf ? Math.PI : 0
-      const end = backHalf ? Math.PI * 2 : Math.PI
-      // Authentic multi-band translucent planetary rings with Cassini division gap
-      const bands = [
-        { scale: 1.48, w: pr * 0.16, col: isDark ? `rgba(214, 198, 168, ${0.42 * alpha})` : `rgba(100, 116, 139, ${0.24 * alpha})` },
-        { scale: 1.76, w: pr * 0.24, col: isDark ? `rgba(244, 232, 206, ${0.62 * alpha})` : `rgba(71, 85, 105, ${0.34 * alpha})` },
-        // Gap = Cassini Division!
-        { scale: outerScale * 0.9, w: pr * 0.18, col: isDark ? `rgba(202, 186, 160, ${0.44 * alpha})` : `rgba(100, 116, 139, ${0.26 * alpha})` },
-      ]
-      for (const b of bands) {
-        ctx.beginPath()
-        ctx.ellipse(0, 0, pr * b.scale, pr * b.scale * 0.28, 0, start, end)
-        ctx.strokeStyle = b.col
-        ctx.lineWidth = Math.max(0.7, b.w)
-        ctx.stroke()
-      }
-    }
-
-    const drawRealisticPlanet = (planet, sx, sy, cx, cy, stretchFactor, alpha) => {
-      const { spec } = planet
-      const tex = planetTextures[spec.kind]
-      const angleToCore = Math.atan2(cy - sy, cx - sx)
-      const proximity = Math.max(0, Math.min(1, (planet.r - bhRadius * 0.96) / (bhRadius * 2.5)))
-      const pr = spec.size * (0.48 + 0.52 * proximity)
-
-      // Smooth gravitational-redshift gas trail behind the planet
-      if (planet.trail.length > 2) {
-        const tailAlpha = isDark ? (0.24 + (1 - proximity) * 0.28) * alpha : (0.12 + (1 - proximity) * 0.12) * alpha
-        for (let t = 1; t < planet.trail.length; t++) {
-          const prev = planet.trail[t - 1]
-          const curr = planet.trail[t]
-          const f = t / planet.trail.length
-          ctx.beginPath()
-          ctx.moveTo(prev.x, prev.y)
-          ctx.lineTo(curr.x, curr.y)
-          ctx.strokeStyle = proximity < 0.45
-            ? (isDark ? `rgba(217, 95, 24, ${f * tailAlpha})` : `rgba(180, 83, 9, ${f * tailAlpha})`)
-            : (isDark ? `rgba(245, 214, 152, ${f * tailAlpha * 0.45})` : `rgba(14, 165, 233, ${f * tailAlpha * 0.45})`)
-          ctx.lineWidth = Math.max(0.7, pr * 0.55 * f)
-          ctx.lineCap = 'round'
-          ctx.stroke()
-        }
-      }
-
-      ctx.save()
-      ctx.globalAlpha = alpha
-      ctx.translate(sx, sy)
-      ctx.rotate(angleToCore)
-
-      // Subtle authentic spaghettification stretch toward Sagittarius A*
-      const stretchX = 1 + stretchFactor * 1.95
-      const squashY = Math.max(0.36, 1 / Math.sqrt(stretchX))
-      ctx.scale(stretchX, squashY)
-
-      // Atmospheric outer glow halo
-      if (isDark) {
-        const atmo = ctx.createRadialGradient(0, 0, pr * 0.85, 0, 0, pr * 1.6)
-        atmo.addColorStop(0, spec.atmo)
-        atmo.addColorStop(1, 'rgba(0, 0, 0, 0)')
-        ctx.fillStyle = atmo
-        ctx.beginPath()
-        ctx.arc(0, 0, pr * 1.6, 0, Math.PI * 2)
-        ctx.fill()
-      }
-
-      // Back half of planetary ring (drawn behind the globe!)
-      if (spec.ring && proximity > 0.22) {
-        ctx.save()
-        ctx.rotate(spec.ringTilt)
-        drawRingHalf(pr, spec.ringOuter, true, Math.min(1, proximity * 1.6))
-        ctx.restore()
-      }
-
-      // Textured photorealistic globe (clipped to exact circle, rotated gently on axis)
-      ctx.save()
-      ctx.beginPath()
-      ctx.arc(0, 0, pr, 0, Math.PI * 2)
-      ctx.clip()
-
-      ctx.save()
-      ctx.rotate(planet.axialSpin * 0.35)
-      if (tex) {
-        ctx.drawImage(tex, -pr * 1.06, -pr * 1.06, pr * 2.12, pr * 2.12)
-      }
-      ctx.restore()
-
-      // Authentic directional day/night crescent lighting facing Sagittarius A* (+X direction)
-      const lightGrad = ctx.createRadialGradient(pr * 0.56, -pr * 0.08, pr * 0.12, -pr * 0.28, 0, pr * 1.38)
-      lightGrad.addColorStop(0, 'rgba(255, 248, 224, 0.26)')
-      lightGrad.addColorStop(0.45, 'rgba(0, 0, 0, 0.04)')
-      lightGrad.addColorStop(0.76, 'rgba(2, 4, 10, 0.62)')
-      lightGrad.addColorStop(1, 'rgba(0, 0, 0, 0.90)')
-      ctx.fillStyle = lightGrad
-      ctx.fillRect(-pr, -pr, pr * 2, pr * 2)
-
-      // Smooth gravitational redshift tint as planet nears the Event Horizon
-      if (proximity < 0.45) {
-        const red = (1 - proximity / 0.45) * 0.64
-        ctx.fillStyle = `rgba(124, 45, 18, ${red})`
-        ctx.fillRect(-pr, -pr, pr * 2, pr * 2)
-      }
-      ctx.restore()
-
-      // Front half of planetary ring (sweeping crisply IN FRONT of the globe!)
-      if (spec.ring && proximity > 0.22) {
-        ctx.save()
-        ctx.rotate(spec.ringTilt)
-        drawRingHalf(pr, spec.ringOuter, false, Math.min(1, proximity * 1.6))
-        ctx.restore()
-      }
-
-      ctx.restore()
     }
 
     const drawFrame = (time) => {
@@ -629,7 +303,7 @@ const AmbientBackground = () => {
       const baseSprites = isDark ? darkStarSprites : lightStarSprites
       const modeScale = isDark ? 1 : 0.44
 
-      // 1. Calm deep outer cosmos PSF stars (no blocky squares, no harsh blinking!)
+      // 1. Calm deep outer cosmos PSF stars
       for (let i = 0; i < bgStars.length; i++) {
         const s = bgStars[i]
         const sx = s.x - smoothPointer.x * 9
@@ -643,7 +317,7 @@ const AmbientBackground = () => {
         ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz)
       }
 
-      // 2. Live orbiting Milky Way PSF stars (spectral colors + soft Gaussian glow)
+      // 2. Live orbiting Milky Way PSF stars
       for (let i = 0; i < orbitStars.length; i++) {
         const s = orbitStars[i]
         if (!reducedMotion) s.angle += s.speed
@@ -714,37 +388,7 @@ const AmbientBackground = () => {
       }
       ctx.globalAlpha = 1
 
-      // 4. Photorealistic textured planets silently spiraling inward & vanishing into Sagittarius A*
-      for (let i = 0; i < activePlanets.length; i++) {
-        const pl = activePlanets[i]
-        if (!reducedMotion) {
-          const gravBoost = 1 + Math.pow((bhRadius * 1.55) / Math.max(pl.r, bhRadius * 0.85), 2.05)
-          pl.angle -= 0.005 * gravBoost
-          pl.r -= pl.radialSpeed * gravBoost * 0.36
-          pl.axialSpin += pl.axialSpeed
-
-          if (pl.r <= bhRadius * 0.95) {
-            const specIdx = PLANET_SPECS.indexOf(pl.spec)
-            Object.assign(pl, createPlanetInstance(specIdx >= 0 ? specIdx : i, false))
-            continue
-          }
-        }
-
-        const rNow = pl.r * zoom
-        const sx = cx + Math.cos(pl.angle) * rNow
-        const sy = cy + Math.sin(pl.angle) * rNow
-
-        if (!reducedMotion) {
-          pl.trail.push({ x: sx, y: sy })
-          if (pl.trail.length > 24) pl.trail.shift()
-        }
-
-        const stretch = Math.max(0, Math.min(1, (bhRadius * 3.0 - pl.r) / (bhRadius * 2.1)))
-        const fadeIntoDark = Math.max(0, Math.min(1, (pl.r - bhRadius * 0.95) / (bhRadius * 0.55)))
-        drawRealisticPlanet(pl, sx, sy, cx, cy, stretch, (isDark ? 0.98 : 0.78) * fadeIntoDark)
-      }
-
-      // 5. Rare graceful shooting stars in outer cosmos
+      // 4. Rare graceful shooting stars in outer cosmos
       if (!reducedMotion && time >= nextMeteorAt) {
         spawnMeteor()
         nextMeteorAt = time + 4400 + Math.random() * 5000
@@ -934,7 +578,7 @@ const AmbientBackground = () => {
           }}
         />
 
-        {/* Layer 3: Photorealistic Gaussian PSF Stars & Textured 3D-Lit Planets */}
+        {/* Layer 3: Photorealistic Gaussian PSF Stars & Shooting Stars */}
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
       </div>
     </>
