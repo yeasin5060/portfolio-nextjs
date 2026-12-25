@@ -27,7 +27,7 @@ const SPECTRAL_COLORS_LIGHT = [
  * Generates a soft circular Gaussian PSF star sprite for photorealistic pinpoint stars
  * (no blocky square pixels, ultra-fast drawImage at 60fps).
  */
-function createStarSprite(rgb, withSpikes = false) {
+function createStarSprite(rgb, withSpikes = false, isLight = false) {
   const size = withSpikes ? 64 : 24
   const half = size / 2
   const off = document.createElement('canvas')
@@ -38,10 +38,18 @@ function createStarSprite(rgb, withSpikes = false) {
 
   const [r, g, b] = rgb
   const grad = octx.createRadialGradient(half, half, 0, half, half, half * (withSpikes ? 0.58 : 0.92))
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1)')
-  grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, 0.95)`)
-  grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.28)`)
-  grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`)
+  if (isLight) {
+    // Rich dark observatory core so stars remain crisp and visible on light backgrounds
+    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`)
+    grad.addColorStop(0.24, `rgba(${r}, ${g}, ${b}, 0.85)`)
+    grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.22)`)
+    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`)
+  } else {
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)')
+    grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, 0.95)`)
+    grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.28)`)
+    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`)
+  }
 
   octx.fillStyle = grad
   octx.beginPath()
@@ -53,7 +61,7 @@ function createStarSprite(rgb, withSpikes = false) {
     const drawArm = (x0, y0, x1, y1) => {
       const lg = octx.createLinearGradient(x0, y0, x1, y1)
       lg.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`)
-      lg.addColorStop(0.5, 'rgba(255, 255, 255, 0.72)')
+      lg.addColorStop(0.5, isLight ? `rgba(${r}, ${g}, ${b}, 0.55)` : 'rgba(255, 255, 255, 0.72)')
       lg.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`)
       octx.strokeStyle = lg
       octx.lineWidth = 0.95
@@ -112,9 +120,10 @@ const AmbientBackground = () => {
     let sgrSpin = 0
 
     // Pre-render photorealistic Gaussian PSF star sprites ONCE (ultra-smooth 60fps!)
-    const darkStarSprites = SPECTRAL_COLORS_DARK.map((rgb) => createStarSprite(rgb, false))
-    const darkHeroSprites = SPECTRAL_COLORS_DARK.map((rgb) => createStarSprite(rgb, true))
-    const lightStarSprites = SPECTRAL_COLORS_LIGHT.map((rgb) => createStarSprite(rgb, false))
+    const darkStarSprites = SPECTRAL_COLORS_DARK.map((rgb) => createStarSprite(rgb, false, false))
+    const darkHeroSprites = SPECTRAL_COLORS_DARK.map((rgb) => createStarSprite(rgb, true, false))
+    const lightStarSprites = SPECTRAL_COLORS_LIGHT.map((rgb) => createStarSprite(rgb, false, true))
+    const lightHeroSprites = SPECTRAL_COLORS_LIGHT.map((rgb) => createStarSprite(rgb, true, true))
 
     let bgStars = []
     let orbitStars = []
@@ -301,7 +310,8 @@ const AmbientBackground = () => {
       const cy = height * 0.5 + shiftY
       const curBh = bhRadius * zoom
       const baseSprites = isDark ? darkStarSprites : lightStarSprites
-      const modeScale = isDark ? 1 : 0.44
+      const heroSprites = isDark ? darkHeroSprites : lightHeroSprites
+      const modeScale = isDark ? 1 : 0.78
 
       // 1. Calm deep outer cosmos PSF stars
       for (let i = 0; i < bgStars.length; i++) {
@@ -311,8 +321,8 @@ const AmbientBackground = () => {
         if (Math.hypot(sx - cx, sy - cy) < curBh * 1.15) continue
 
         const shimmer = reducedMotion ? 1 : 0.88 + 0.12 * Math.sin(tSec * s.twSpeed + s.phase)
-        ctx.globalAlpha = s.alpha * shimmer * (isDark ? 0.92 : 0.34)
-        const sprite = (isDark && s.isHero) ? darkHeroSprites[s.colorIdx] : baseSprites[s.colorIdx]
+        ctx.globalAlpha = s.alpha * shimmer * (isDark ? 0.92 : 0.68)
+        const sprite = s.isHero ? heroSprites[s.colorIdx] : baseSprites[s.colorIdx]
         const sz = s.spriteSize
         ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz)
       }
@@ -331,7 +341,7 @@ const AmbientBackground = () => {
 
         const shimmer = reducedMotion ? 1 : 0.88 + 0.12 * Math.sin(tSec * s.twSpeed + s.phase)
         ctx.globalAlpha = Math.min(1, s.alpha * shimmer * modeScale)
-        const sprite = (isDark && s.isHero) ? darkHeroSprites[s.colorIdx] : baseSprites[s.colorIdx]
+        const sprite = s.isHero ? heroSprites[s.colorIdx] : baseSprites[s.colorIdx]
         const sz = s.spriteSize
         ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz)
       }
@@ -374,14 +384,14 @@ const AmbientBackground = () => {
             ctx.lineTo(p1.x, p1.y)
             ctx.strokeStyle = isDark
               ? `rgba(${heat > 0.45 ? '234, 138, 62' : '255, 240, 204'}, ${f * fadeIntoDark * (0.34 + heat * 0.34)})`
-              : `rgba(180, 83, 9, ${f * fadeIntoDark * 0.28})`
+              : `rgba(${heat > 0.45 ? '180, 83, 9' : '30, 64, 175'}, ${f * fadeIntoDark * (0.42 + heat * 0.3)})`
             ctx.lineWidth = Math.max(0.6, (0.9 + heat * 1.1) * f)
             ctx.lineCap = 'round'
             ctx.stroke()
           }
         }
 
-        ctx.globalAlpha = fadeIntoDark * (isDark ? 0.95 : 0.6)
+        ctx.globalAlpha = fadeIntoDark * (isDark ? 0.95 : 0.86)
         const sprite = baseSprites[heat > 0.5 ? 4 : st.colorIdx]
         const sz = st.size * (1.2 + proximity * 0.8)
         ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz)
@@ -414,8 +424,8 @@ const AmbientBackground = () => {
           : '2, 132, 199'
         const grad = ctx.createLinearGradient(tx, ty, m.x, m.y)
         grad.addColorStop(0, `rgba(${tailRgb}, 0)`)
-        grad.addColorStop(0.72, `rgba(${tailRgb}, ${fade * (isDark ? 0.36 : 0.16)})`)
-        grad.addColorStop(1, `rgba(${isDark ? '255, 255, 255' : '14, 165, 233'}, ${fade * (isDark ? 0.88 : 0.42)})`)
+        grad.addColorStop(0.72, `rgba(${tailRgb}, ${fade * (isDark ? 0.36 : 0.38)})`)
+        grad.addColorStop(1, `rgba(${isDark ? '255, 255, 255' : '30, 64, 175'}, ${fade * (isDark ? 0.88 : 0.72)})`)
 
         ctx.beginPath()
         ctx.moveTo(tx, ty)
@@ -509,7 +519,7 @@ const AmbientBackground = () => {
         {/* Layer 1: Real 1:1 Top-Down NASA Milky Way Photograph rotating cleanly 360° forever */}
         <div
           ref={galaxyBoxRef}
-          className="absolute top-1/2 left-1/2 will-change-transform origin-center"
+          className="absolute top-1/2 left-1/2 will-change-transform origin-center mix-blend-multiply dark:mix-blend-normal"
           style={{
             width: '1100px',
             height: '1100px',
@@ -522,7 +532,7 @@ const AmbientBackground = () => {
           <img
             src="/milky-way-bg.jpg"
             alt=""
-            className="w-full h-full object-contain opacity-[0.22] dark:opacity-[0.94] select-none transition-opacity duration-500"
+            className="w-full h-full object-contain opacity-[0.68] dark:opacity-[0.94] [filter:invert(1)_hue-rotate(180deg)_saturate(1.25)_contrast(1.08)] dark:[filter:none] select-none transition-opacity duration-500"
             draggable={false}
           />
         </div>
@@ -530,7 +540,7 @@ const AmbientBackground = () => {
         {/* Layer 2: Real EHT-Style Sagittarius A* Supermassive Black Hole plasma (ZERO blinking!) */}
         <div
           ref={sgrBoxRef}
-          className="absolute top-1/2 left-1/2 will-change-transform origin-center dark:mix-blend-screen"
+          className="absolute top-1/2 left-1/2 will-change-transform origin-center mix-blend-multiply dark:mix-blend-screen"
           style={{
             width: '210px',
             height: '210px',
@@ -543,7 +553,7 @@ const AmbientBackground = () => {
           <img
             src="/sgr-a-star.jpg"
             alt=""
-            className="w-full h-full object-contain opacity-[0.35] dark:opacity-[0.98] select-none transition-opacity duration-500"
+            className="w-full h-full object-contain opacity-[0.82] dark:opacity-[0.98] [filter:invert(1)_hue-rotate(180deg)_saturate(1.4)_contrast(1.15)] dark:[filter:none] select-none transition-opacity duration-500"
             draggable={false}
           />
         </div>
@@ -557,16 +567,16 @@ const AmbientBackground = () => {
             height: '66px',
             transform: 'translate3d(-50%, -50%, 0)',
             background:
-              'radial-gradient(circle at 50% 50%, #000000 0%, #000000 84%, rgba(0,0,0,0.72) 94%, transparent 100%)',
+              'radial-gradient(circle at 50% 50%, #050811 0%, #050811 82%, rgba(5,8,17,0.72) 94%, transparent 100%)',
           }}
         />
 
-        {/* Light Mode soft veil so typography stays crisp */}
+        {/* Light Mode airy veil — keeps rotating Milky Way & Sgr A* unmistakably vivid while text stays sharp */}
         <div
           className="absolute inset-0 pointer-events-none dark:hidden"
           style={{
             background:
-              'radial-gradient(circle at 50% 50%, rgba(246,248,252,0.28) 0%, rgba(246,248,252,0.76) 65%, rgba(246,248,252,0.96) 100%)',
+              'radial-gradient(circle at 50% 50%, rgba(246,248,252,0.06) 0%, rgba(246,248,252,0.22) 64%, rgba(246,248,252,0.48) 100%)',
           }}
         />
         {/* Dark Mode subtle outer vignette — keeps Milky Way & Sagittarius A* vivid */}
