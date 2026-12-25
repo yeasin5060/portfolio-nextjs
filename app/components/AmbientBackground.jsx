@@ -106,6 +106,7 @@ const AmbientBackground = () => {
 
     let width = window.innerWidth
     let height = window.innerHeight
+    let hasInitialized = false
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
     let isDark = document.documentElement.classList.contains('dark')
     let rafId = null
@@ -177,7 +178,7 @@ const AmbientBackground = () => {
       const isTablet = width < 1024
 
       // 1. Deep outer cosmos pinpoint stars (Gaussian PSF, optical spikes on rare bright ones)
-      const bgCount = isMobile ? 110 : isTablet ? 190 : 280
+      const bgCount = isMobile ? 65 : isTablet ? 140 : 220
       bgStars = Array.from({ length: bgCount }, () => {
         const isHero = Math.random() < 0.085
         return {
@@ -193,7 +194,7 @@ const AmbientBackground = () => {
       })
 
       // 2. Smoothly orbiting Milky Way spiral stars (realistic spectral colors & Gaussian PSF)
-      const oCount = isMobile ? 320 : isTablet ? 600 : 940
+      const oCount = isMobile ? 180 : isTablet ? 420 : 720
       const maxR = galaxySize * 0.45
       orbitStars = Array.from({ length: oCount }, (_, idx) => {
         const u = Math.pow(Math.random(), 1.35)
@@ -258,9 +259,16 @@ const AmbientBackground = () => {
     }
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const nextWidth = window.innerWidth
+      const nextHeight = window.innerHeight
+      // Ignore mobile address-bar tiny vertical resizes after initial mount so scrolling stays buttery smooth
+      if (hasInitialized && isCoarse && Math.abs(nextWidth - width) < 4 && Math.abs(nextHeight - height) < 120) {
+        return
+      }
+      hasInitialized = true
+      width = nextWidth
+      height = nextHeight
+      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.25 : 1.75)
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       canvas.style.width = `${width}px`
@@ -532,6 +540,8 @@ const AmbientBackground = () => {
           <img
             src="/milky-way-bg.jpg"
             alt=""
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-contain opacity-[0.68] dark:opacity-[0.94] [filter:invert(1)_hue-rotate(180deg)_saturate(1.25)_contrast(1.08)] dark:[filter:none] select-none transition-opacity duration-500"
             draggable={false}
           />
@@ -553,6 +563,8 @@ const AmbientBackground = () => {
           <img
             src="/sgr-a-star.jpg"
             alt=""
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-contain opacity-[0.82] dark:opacity-[0.98] [filter:invert(1)_hue-rotate(180deg)_saturate(1.4)_contrast(1.15)] dark:[filter:none] select-none transition-opacity duration-500"
             draggable={false}
           />

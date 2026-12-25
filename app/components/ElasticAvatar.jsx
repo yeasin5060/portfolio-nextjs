@@ -13,11 +13,11 @@ import { createPlushie } from './plushie'
  * - shock: mouth wide open in "O", eyes wide (tapped / startled)
  */
 const YEASIN_FACES = {
-    neutral: '/face/yeasin-real.png?v=5',
-    smile: '/face/yeasin-smile.png?v=5',
-    ouch: '/face/yeasin-ouch.png?v=5',
-    dizzy: '/face/yeasin-dizzy.png?v=5',
-    shock: '/face/yeasin-shock.png?v=5',
+    neutral: '/face/yeasin-real.png?v=6',
+    smile: '/face/yeasin-smile.png?v=6',
+    ouch: '/face/yeasin-ouch.png?v=6',
+    dizzy: '/face/yeasin-dizzy.png?v=6',
+    shock: '/face/yeasin-shock.png?v=6',
 }
 
 const REACTIONS = {
@@ -151,8 +151,9 @@ const ElasticAvatar = ({
                     playBoingSound(0.85)
                     if (data && data.u !== undefined && data.v !== undefined) {
                         const pad = 0.22
-                        const x = ((data.u + pad) / (1 + 2 * pad)) * size
-                        const y = ((data.v + pad) / (1 + 2 * pad)) * size
+                        const curSize = container.getBoundingClientRect().width || size
+                        const x = ((data.u + pad) / (1 + 2 * pad)) * curSize
+                        const y = ((data.v + pad) / (1 + 2 * pad)) * curSize
                         setReticle({ visible: true, x, y })
                         setTimeout(() => setReticle({ visible: false, x: 0, y: 0 }), 320)
                     }
@@ -175,30 +176,23 @@ const ElasticAvatar = ({
         }
     }, [playBoingSound, size])
 
-    // Geometry matching the WebGL circle frame for the vibrant orange backdrop
-    const circleDiameter = Math.round(size * 0.61)
-    const circleLeft = Math.round(size * 0.5 - circleDiameter * 0.5)
-    const circleTop = Math.round(size * 0.535 - circleDiameter * 0.5)
-
-    // Image coordinate alignment with pad: 0.22
+    // Image coordinate alignment with pad: 0.22 (fallback width for Next/Image attributes)
     const pad = 0.22
     const imgSize = Math.round(size / (1 + 2 * pad))
-    const imgOffset = Math.round(size * (pad / (1 + 2 * pad)))
 
     return (
         <div
             ref={containerRef}
-            className='relative flex items-center justify-center select-none overflow-visible'
-            style={{ width: `${size}px`, height: `${size}px` }}
+            className='relative flex items-center justify-center select-none overflow-visible w-[min(86vw,340px)] h-[min(86vw,340px)] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] max-w-full aspect-square'
         >
             {/* Iconic Vibrant Orange Circular Backdrop Badge (Exact match to video) */}
             <div
                 className='absolute rounded-full pointer-events-none'
                 style={{
-                    width: `${circleDiameter}px`,
-                    height: `${circleDiameter}px`,
-                    left: `${circleLeft}px`,
-                    top: `${circleTop}px`,
+                    width: '61%',
+                    height: '61%',
+                    left: '19.5%',
+                    top: '23%',
                     backgroundColor: '#F05523',
                     boxShadow: '0 20px 50px rgba(240, 85, 35, 0.40), inset 0 2px 6px rgba(255, 255, 255, 0.3)',
                 }}
@@ -211,13 +205,14 @@ const ElasticAvatar = ({
                     alt='Yeasin Munshi'
                     width={imgSize}
                     height={imgSize}
+                    sizes='(max-width: 640px) 60vw, 280px'
                     priority
                     className='absolute pointer-events-none z-10 transition-opacity duration-300'
                     style={{
-                        width: `${imgSize}px`,
-                        height: `${imgSize}px`,
-                        left: `${imgOffset}px`,
-                        top: `${imgOffset}px`,
+                        width: '69.44%',
+                        height: '69.44%',
+                        left: '15.28%',
+                        top: '15.28%',
                         objectFit: 'contain',
                     }}
                 />
@@ -226,10 +221,8 @@ const ElasticAvatar = ({
             {/* Authentic Elastic Plushie Canvas */}
             <canvas
                 ref={canvasRef}
-                className='relative z-20 touch-none cursor-grab active:cursor-grabbing'
+                className='relative z-20 w-full h-full touch-none cursor-grab active:cursor-grabbing'
                 style={{
-                    width: `${size}px`,
-                    height: `${size}px`,
                     filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.22))',
                 }}
                 aria-label='Interactive elastic avatar of Yeasin Munshi. Pull, stretch, or tap the face.'
@@ -239,8 +232,7 @@ const ElasticAvatar = ({
             {/* Authentic Circular Glass Reticle (Exact match to video frames 00:04 & 00:06) */}
             {reticle.visible && (
                 <svg
-                    className='absolute inset-0 pointer-events-none z-30 overflow-visible'
-                    style={{ width: `${size}px`, height: `${size}px` }}
+                    className='absolute inset-0 w-full h-full pointer-events-none z-30 overflow-visible'
                 >
                     {/* Outer translucent glass ring */}
                     <circle

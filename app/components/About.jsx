@@ -52,7 +52,7 @@ const About = () => {
   ]
 
   return (
-    <section id='about' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
+    <section id='about' className='scroll-mt-20 w-full px-4 sm:px-8 lg:px-[8%] xl:px-[12%] py-14 sm:py-20 lg:py-28 relative isolate overflow-x-clip'>
       {/* Subtle background radial depth */}
       <div className='pointer-events-none absolute top-1/3 right-0 w-[480px] h-[480px] bg-slate-400/[0.05] dark:bg-sky-400/[0.035] blur-3xl rounded-full -z-10' />
 
@@ -90,7 +90,7 @@ const About = () => {
       </div>
 
       {/* Verified Stats Counter Grid */}
-      <div className='grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20 max-w-6xl mx-auto'>
+      <div className='grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 mb-14 sm:mb-20 max-w-6xl mx-auto'>
         {verifiedStats.map((stat, idx) => (
           <motion.div
             key={stat.label}
@@ -99,10 +99,10 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
             whileHover={{ y: -5 }}
-            className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-lg relative overflow-hidden group transition-shadow'
+            className='p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-lg relative overflow-hidden group transition-shadow'
           >
             <div className='absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 group-hover:bg-cyan-500/10 rounded-full blur-xl transition-all' />
-            <div className='text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 dark:from-blue-400 dark:via-cyan-300 dark:to-teal-300 mb-1'>
+            <div className='text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 dark:from-blue-400 dark:via-cyan-300 dark:to-teal-300 mb-1'>
               {stat.value}
             </div>
             <div className='text-sm font-semibold text-gray-900 dark:text-white mb-1.5'>

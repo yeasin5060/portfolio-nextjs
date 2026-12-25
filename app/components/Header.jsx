@@ -26,7 +26,7 @@ const Header = () => {
   }
 
   return (
-    <section id='top' className='relative isolate w-full max-w-7xl mx-auto min-h-[94svh] px-5 sm:px-8 lg:px-12 pt-32 pb-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14 overflow-hidden'>
+    <section id='top' className='relative isolate w-full max-w-7xl mx-auto min-h-[100svh] sm:min-h-[94svh] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-14 sm:pb-20 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-12 lg:gap-14 overflow-x-clip'>
       {/* Subtle Ambient Background Depth */}
       <motion.div
         aria-hidden='true'
@@ -74,7 +74,7 @@ const Header = () => {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className='text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-950 dark:text-white leading-[1.08]'
+            className='text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-gray-950 dark:text-white leading-[1.08]'
           >
             Yeasin Munshi
           </motion.h1>
@@ -82,7 +82,7 @@ const Header = () => {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className='text-2xl sm:text-3xl lg:text-4xl font-semibold mt-2 tracking-tight'
+            className='text-xl sm:text-3xl lg:text-4xl font-semibold mt-2 tracking-tight'
           >
             <span className='text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 dark:from-blue-400 dark:via-cyan-300 dark:to-teal-300'>
               MERN Stack &amp; Full Stack Developer
@@ -107,12 +107,12 @@ const Header = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7, delay: 0.55 }}
-          className='flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-2 w-full sm:w-auto'
+          className='flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 mt-2 w-full sm:w-auto'
         >
           {/* View Projects CTA */}
           <Link
             href='#work'
-            className='px-7 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold rounded-full flex items-center gap-2.5 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all text-sm sm:text-base'
+            className='px-6 sm:px-7 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold rounded-full flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all text-sm sm:text-base'
           >
             <span>Explore Projects</span>
             <svg viewBox='0 0 24 24' className='w-4 h-4' fill='none' stroke='currentColor' strokeWidth='2.2' strokeLinecap='round'>
@@ -125,7 +125,7 @@ const Header = () => {
             href='https://drive.google.com/uc?export=download&id=15PgF_EXsD-rC2hGAxMcv-P19SB5nV_II'
             target='_blank'
             rel='noopener noreferrer'
-            className='px-7 py-3.5 border border-slate-300 dark:border-white/15 hover:border-cyan-400 bg-white/85 dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-medium rounded-full flex items-center gap-2.5 backdrop-blur-md shadow-sm transition-all text-sm sm:text-base hover:-translate-y-0.5'
+            className='px-6 sm:px-7 py-3.5 border border-slate-300 dark:border-white/15 hover:border-cyan-400 bg-white/85 dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-medium rounded-full flex items-center justify-center gap-2.5 backdrop-blur-md shadow-sm transition-all text-sm sm:text-base hover:-translate-y-0.5'
           >
             <Image className='w-4 h-4' src={assets.download_icon} alt='' />
             <span>Download Resume</span>
@@ -134,7 +134,7 @@ const Header = () => {
           {/* Quick Copy Email */}
           <button
             onClick={copyEmail}
-            className='px-4 py-3.5 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/55 hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2 transition-all shadow-sm'
+            className='px-4 py-3 sm:py-3.5 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/55 hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center justify-center gap-2 transition-all shadow-sm'
             title='Copy email address'
           >
             <span>{copiedEmail ? '✓ Copied!' : '📋 Copy Email'}</span>
@@ -146,7 +146,7 @@ const Header = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.65 }}
-          className='flex items-center justify-center lg:justify-start gap-4 pt-2 text-sm text-gray-500 dark:text-gray-400'
+          className='flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2 text-sm text-gray-500 dark:text-gray-400'
         >
           <span className='font-medium text-xs tracking-wider uppercase'>Connect:</span>
 

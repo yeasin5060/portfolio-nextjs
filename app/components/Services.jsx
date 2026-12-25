@@ -40,7 +40,7 @@ const Services = () => {
   ]
 
   return (
-    <section id='services' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
+    <section id='services' className='scroll-mt-20 w-full px-4 sm:px-8 lg:px-[8%] xl:px-[12%] py-14 sm:py-20 lg:py-28 relative isolate overflow-x-clip'>
       {/* Subtle background ambient depth */}
       <div className='pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[420px] bg-slate-400/[0.05] dark:bg-indigo-400/[0.035] blur-3xl rounded-full -z-10' />
 
@@ -87,7 +87,7 @@ const Services = () => {
             viewport={{ once: true }}
             transition={{ delay: index * 0.12 }}
             whileHover={{ y: -8 }}
-            className='group p-7 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col justify-between relative overflow-hidden'
+            className='group p-5 sm:p-7 lg:p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col justify-between relative overflow-hidden'
           >
             {/* Top Glow bar */}
             <div className='absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity' />

@@ -75,8 +75,8 @@ const TechStack3D = () => {
 
       // Calculate responsive radius based on container width
       const width = container ? container.clientWidth : 500
-      const radius = width < 500 ? 140 : width < 768 ? 175 : 210
-      const focalLength = 380
+      const radius = width < 360 ? 102 : width < 500 ? 128 : width < 768 ? 172 : 210
+      const focalLength = width < 380 ? 320 : 380
 
       // Physics momentum update
       if (!isDraggingRef.current) {
@@ -189,7 +189,7 @@ const TechStack3D = () => {
   }
 
   return (
-    <section id='skills' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
+    <section id='skills' className='scroll-mt-20 w-full px-4 sm:px-8 lg:px-[8%] xl:px-[12%] py-14 sm:py-20 lg:py-28 relative isolate overflow-x-clip'>
       {/* Subtle background ambient depth */}
       <div className='pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-sky-500/[0.045] via-indigo-500/[0.035] to-transparent blur-3xl rounded-full -z-10' />
 
@@ -228,12 +228,12 @@ const TechStack3D = () => {
         {/* View Mode & Filter Controls */}
         <div className='flex flex-wrap items-center justify-center gap-3 mt-8'>
           {/* Category Tabs */}
-          <div className='inline-flex p-1 rounded-full border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/65 backdrop-blur-md shadow-sm'>
+          <div className='inline-flex flex-wrap justify-center p-1 rounded-2xl sm:rounded-full border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/65 backdrop-blur-md shadow-sm max-w-full'>
             {techStackCategories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
                   selectedCategory === cat
                     ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-cyan-500/25'
                     : 'text-gray-600 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400'
@@ -288,20 +288,20 @@ const TechStack3D = () => {
             onMouseLeave={() => {
               isHoveredRef.current = false
             }}
-            className={`lg:col-span-8 relative h-[440px] sm:h-[500px] flex items-center justify-center select-none rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-slate-900/50 backdrop-blur-xl shadow-lg overflow-hidden touch-none ${
+            className={`lg:col-span-8 relative h-[340px] sm:h-[440px] lg:h-[500px] flex items-center justify-center select-none rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-slate-900/50 backdrop-blur-xl shadow-lg overflow-hidden touch-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
             {/* Ambient Orbital Rings */}
             <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
-              <div className='w-[380px] h-[380px] rounded-full border border-cyan-400/15 animate-[spin_40s_linear_infinite]' />
-              <div className='w-[280px] h-[280px] rounded-full border border-blue-400/10 animate-[spin_25s_linear_infinite_reverse]' />
-              <div className='w-[160px] h-[160px] rounded-full border border-teal-400/10' />
+              <div className='w-[250px] h-[250px] sm:w-[360px] sm:h-[360px] rounded-full border border-cyan-400/15 animate-[spin_40s_linear_infinite]' />
+              <div className='w-[180px] h-[180px] sm:w-[270px] sm:h-[270px] rounded-full border border-blue-400/10 animate-[spin_25s_linear_infinite_reverse]' />
+              <div className='w-[110px] h-[110px] sm:w-[160px] sm:h-[160px] rounded-full border border-teal-400/10' />
             </div>
 
             {/* Hint Badge */}
-            <div className='pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/60 text-cyan-300 text-[11px] font-medium backdrop-blur-md border border-cyan-400/20'>
-              <span>🖱️ Drag to rotate sphere &bull; Click to inspect</span>
+            <div className='pointer-events-none absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/65 text-cyan-300 text-[10px] sm:text-[11px] font-medium backdrop-blur-md border border-cyan-400/20'>
+              <span>🖱️ Drag to rotate &bull; Tap to inspect</span>
             </div>
 
             {/* 3D Projected Icons Container */}
@@ -419,7 +419,7 @@ const TechStack3D = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-6xl mx-auto'
+          className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 max-w-6xl mx-auto'
         >
           {filteredTech.map((tech, index) => (
             <motion.div
@@ -429,7 +429,7 @@ const TechStack3D = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.03 }}
               whileHover={{ y: -6, scale: 1.02 }}
-              className='p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-md shadow-sm hover:shadow-lg hover:border-cyan-400 transition-all cursor-pointer flex flex-col items-center text-center group'
+              className='p-3 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-md shadow-sm hover:shadow-lg hover:border-cyan-400 transition-all cursor-pointer flex flex-col items-center text-center group'
             >
               <div className='w-12 h-12 rounded-xl p-2.5 flex items-center justify-center bg-gray-100 dark:bg-slate-800/60 group-hover:scale-110 transition-transform mb-3'>
                 {tech.icon}

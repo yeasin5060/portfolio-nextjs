@@ -14,7 +14,7 @@ const Footer = () => {
 
   return (
     <footer className='border-t border-slate-200/80 dark:border-white/[0.07] bg-white/70 dark:bg-[#070a12]/80 backdrop-blur-xl relative overflow-hidden'>
-      <div className='max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16'>
         <div className='flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-slate-200/70 dark:border-white/[0.06]'>
           {/* Brand */}
           <div className='text-center md:text-left'>

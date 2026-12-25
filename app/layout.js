@@ -3,12 +3,25 @@ import "./globals.css";
 import AmbientBackground from "./components/AmbientBackground";
 
 const outfit = Outfit({
-  subsets: ["latin"], weight : ['400' , '500' ,'600' , '700']
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const ovo = Ovo({
-  subsets: ["latin"], weight : ['400']
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
 });
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#020308" },
+  ],
+};
 
 export const metadata = {
   title: "Yeasin Munshi | MERN Stack Developer",
@@ -20,7 +33,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-hidden scroll-smooth`}
+      className={`dark ${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-clip scroll-smooth`}
     >
       <head>
         <script
@@ -28,15 +41,11 @@ export default function RootLayout({ children }) {
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  var isDark = saved ? saved === 'dark' : prefersDark;
-                  if (isDark) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch (e) {}
+                  document.documentElement.classList.add('dark');
+                  localStorage.setItem('theme', 'dark');
+                } catch (e) {
+                  document.documentElement.classList.add('dark');
+                }
               })();
             `,
           }}

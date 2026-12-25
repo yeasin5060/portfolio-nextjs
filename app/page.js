@@ -21,7 +21,7 @@ export default function Home() {
       <Navbar />
 
       {/* Main Sections */}
-      <main className='relative overflow-hidden'>
+      <main className='relative overflow-x-clip'>
         <Header />
         <About />
         <TechStack3D />

@@ -17,11 +17,11 @@ const subscribeTheme = (callback) => {
 };
 
 const getThemeSnapshot = () => {
-    if (typeof document === 'undefined') return false;
+    if (typeof document === 'undefined') return true;
     return document.documentElement.classList.contains('dark');
 };
 
-const getThemeServerSnapshot = () => false;
+const getThemeServerSnapshot = () => true;
 
 const emptySubscribe = () => () => {};
 const getMountedSnapshot = () => true;
@@ -51,23 +51,33 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 40) {
-                setIsScroll(true);
-            } else {
-                setIsScroll(false);
-            }
+            setIsScroll(window.scrollY > 40);
         };
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e) => {
+            if (e.key === 'Escape') setIsMenuOpen(false);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = prev;
+            window.removeEventListener('keydown', onKey);
+        };
+    }, [isMenuOpen]);
 
     return (
         <>
             <nav
-                className={`w-full fixed px-5 lg:px-8 xl:px-[8%] flex items-center justify-between z-50 transition-all duration-300 text-slate-900 dark:text-slate-50 ${
+                className={`w-full fixed top-0 left-0 right-0 px-4 sm:px-6 lg:px-8 xl:px-[8%] flex items-center justify-between z-50 transition-all duration-300 text-slate-900 dark:text-slate-50 ${
                     isScroll
-                        ? 'py-3.5 bg-white/82 dark:bg-[#090d16]/82 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/[0.06] shadow-[0_1px_20px_rgba(15,23,42,0.04)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.45)]'
-                        : 'py-5 bg-transparent'
+                        ? 'py-3 bg-white/82 dark:bg-[#090d16]/82 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/[0.06] shadow-[0_1px_20px_rgba(15,23,42,0.04)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.45)]'
+                        : 'py-4 sm:py-5 bg-transparent'
                 }`}
             >
                 <Link className='flex items-center group' href='#top' aria-label='Yeasin Munshi home'>

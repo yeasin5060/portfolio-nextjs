@@ -173,7 +173,7 @@ const Work = () => {
   }, [activeFilter])
 
   return (
-    <section id='work' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
+    <section id='work' className='scroll-mt-20 w-full px-4 sm:px-8 lg:px-[8%] xl:px-[12%] py-14 sm:py-20 lg:py-28 relative isolate overflow-x-clip'>
       {/* Subtle background ambient depth */}
       <div className='pointer-events-none absolute top-1/2 left-0 w-[460px] h-[460px] bg-slate-400/[0.05] dark:bg-sky-400/[0.035] blur-3xl rounded-full -z-10' />
 
@@ -245,7 +245,7 @@ const Work = () => {
               className='group rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col overflow-hidden'
             >
               {/* Project Image Banner */}
-              <div className='relative w-full h-52 sm:h-56 bg-slate-950 overflow-hidden'>
+              <div className='relative w-full h-48 sm:h-56 bg-slate-950 overflow-hidden'>
                 <Image
                   src={project.bgImage}
                   alt={project.title}
@@ -264,7 +264,7 @@ const Work = () => {
               </div>
 
               {/* Project Info & Description */}
-              <div className='p-6 flex-1 flex flex-col justify-between'>
+              <div className='p-5 sm:p-6 flex-1 flex flex-col justify-between'>
                 <div>
                   <h3 className='text-xl font-bold text-gray-900 dark:text-white group-hover:text-cyan-500 transition-colors mb-2'>
                     {project.title}

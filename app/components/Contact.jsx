@@ -58,7 +58,7 @@ const Contact = () => {
   }
 
   return (
-    <section id='contact' className='w-full px-5 sm:px-8 lg:px-[8%] xl:px-[12%] py-20 sm:py-28 relative isolate overflow-hidden'>
+    <section id='contact' className='scroll-mt-20 w-full px-4 sm:px-8 lg:px-[8%] xl:px-[12%] py-14 sm:py-20 lg:py-28 relative isolate overflow-x-clip'>
       {/* Subtle background ambient depth */}
       <div className='pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-sky-500/[0.045] via-indigo-500/[0.035] to-transparent blur-3xl rounded-full -z-10' />
 
@@ -202,7 +202,7 @@ const Contact = () => {
         >
           <form
             onSubmit={onSubmit}
-            className='p-7 sm:p-9 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm space-y-5'
+            className='p-5 sm:p-7 lg:p-9 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm space-y-5'
           >
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
               <div>
