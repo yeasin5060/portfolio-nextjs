@@ -288,7 +288,7 @@ const TechStack3D = () => {
             onMouseLeave={() => {
               isHoveredRef.current = false
             }}
-            className={`lg:col-span-8 relative h-[340px] sm:h-[440px] lg:h-[500px] flex items-center justify-center select-none rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-slate-900/50 backdrop-blur-xl shadow-lg overflow-hidden touch-none ${
+            className={`lg:col-span-8 relative h-[340px] sm:h-[440px] lg:h-[500px] flex items-center justify-center select-none rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-slate-900/62 backdrop-blur-sm shadow-lg overflow-hidden touch-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
@@ -368,7 +368,7 @@ const TechStack3D = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.25 }}
-                  className='p-6 sm:p-7 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg relative overflow-hidden'
+                  className='p-6 sm:p-7 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/78 backdrop-blur-sm shadow-lg relative overflow-hidden'
                 >
                   {/* Accent Top Border Glow */}
                   <div

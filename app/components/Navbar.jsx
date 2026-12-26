@@ -76,7 +76,7 @@ const Navbar = () => {
             <nav
                 className={`w-full fixed top-0 left-0 right-0 px-4 sm:px-6 lg:px-8 xl:px-[8%] flex items-center justify-between z-50 transition-all duration-300 text-slate-900 dark:text-slate-50 ${
                     isScroll
-                        ? 'py-3 bg-white/82 dark:bg-[#090d16]/82 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/[0.06] shadow-[0_1px_20px_rgba(15,23,42,0.04)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.45)]'
+                        ? 'py-3 bg-white/88 dark:bg-[#090d16]/88 backdrop-blur-md border-b border-slate-200/70 dark:border-white/[0.06] shadow-[0_1px_20px_rgba(15,23,42,0.04)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.45)]'
                         : 'py-4 sm:py-5 bg-transparent'
                 }`}
             >
@@ -86,7 +86,7 @@ const Navbar = () => {
                     </span>
                 </Link>
 
-                <ul className='hidden lg:flex items-center gap-6 xl:gap-8 rounded-full px-8 xl:px-10 py-2.5 shadow-sm backdrop-blur-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-white/[0.08] text-sm font-medium'>
+                <ul className='hidden lg:flex items-center gap-6 xl:gap-8 rounded-full px-8 xl:px-10 py-2.5 shadow-sm backdrop-blur-sm bg-white/85 dark:bg-slate-900/78 border border-slate-200/80 dark:border-white/[0.08] text-sm font-medium'>
                     <li>
                         <Link className='hover:text-cyan-500 transition-colors' href='#top'>Home</Link>
                     </li>

@@ -129,10 +129,8 @@ const AmbientBackground = () => {
     let bgStars = []
     let orbitStars = []
     let fallingStars = []
-    let accretionWisps = []
-    let ripples = []
     let meteors = []
-    let nextMeteorAt = performance.now() + 2600 + Math.random() * 3200
+    let nextMeteorAt = performance.now() + 3600 + Math.random() * 4400
 
     let galaxySize = 1000
     let sgrBoxSize = 210
@@ -229,47 +227,26 @@ const AmbientBackground = () => {
       })
 
       // 3. Stars silently spiraling into Sagittarius A*
-      const fsCount = isMobile ? 8 : isTablet ? 12 : 18
+      const fsCount = isMobile ? 7 : isTablet ? 11 : 15
       fallingStars = Array.from({ length: fsCount }, () => createFallingStar(true))
 
-      // 4. Steady swirling accretion plasma wisps feeding into Sagittarius A* (zero blinking!)
-      const wCount = isMobile ? 36 : isTablet ? 64 : 88
-      accretionWisps = Array.from({ length: wCount }, () => {
-        const u = Math.pow(Math.random(), 1.2)
-        const r = bhRadius * 1.05 + u * (bhRadius * 2.55)
-        const normD = (r - bhRadius * 1.05) / Math.max(1, bhRadius * 2.55)
-        return {
-          r,
-          normD,
-          angle: Math.random() * Math.PI * 2,
-          arcLen: 0.22 + Math.random() * 0.58,
-          speed: -(0.0085 + Math.random() * 0.009) / Math.pow(normD + 0.26, 0.8),
-          pull: 0.04 + Math.random() * 0.085,
-          width: 0.75 + Math.random() * 1.9 * (1 - normD * 0.35),
-          alpha: (0.12 + Math.random() * 0.24) * (1 - normD * 0.55),
-          temp: Math.random(),
-        }
-      })
-
-      ripples = []
       meteors = []
     }
 
     const spawnMeteor = () => {
-      const fromRight = Math.random() > 0.35
-      const startX = fromRight ? width * (0.35 + Math.random() * 0.65) : width * (Math.random() * 0.55)
-      const startY = -24 + Math.random() * (height * 0.32)
-      const speed = 7.8 + Math.random() * 4.8
-      const angle = (fromRight ? 140 + Math.random() * 18 : 24 + Math.random() * 18) * (Math.PI / 180)
+      const startX = width * (0.14 + Math.random() * 0.82)
+      const startY = -24 + Math.random() * (height * 0.28)
+      const speed = 8.0 + Math.random() * 4.5
+      const angle = (142 + Math.random() * 14) * (Math.PI / 180)
       meteors.push({
         x: startX,
         y: startY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        len: 105 + Math.random() * 95,
+        len: 100 + Math.random() * 88,
         life: 0,
-        maxLife: 46 + Math.random() * 26,
-        warm: Math.random() < 0.38,
+        maxLife: 46 + Math.random() * 24,
+        warm: Math.random() < 0.35,
       })
     }
 
@@ -315,12 +292,12 @@ const AmbientBackground = () => {
       const scrollRatio = Math.min(1, Math.max(0, smoothScroll / docHeight))
 
       if (!reducedMotion) {
-        galaxySpin -= 0.00125
-        sgrSpin -= 0.0029
+        galaxySpin -= 0.00105
+        sgrSpin -= 0.0024
       }
       const galaxyDeg = (galaxySpin * 180) / Math.PI
       const sgrDeg = (sgrSpin * 180) / Math.PI
-      const zoom = reducedMotion ? 1 : 1 + scrollRatio * 0.14
+      const zoom = reducedMotion ? 1 : 1 + scrollRatio * 0.09
 
       const shiftX = -smoothPointer.x * 16
       const shiftY = -smoothPointer.y * 12
@@ -358,9 +335,7 @@ const AmbientBackground = () => {
         ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz)
       }
 
-      // 2. Live orbiting Milky Way PSF stars + interactive cursor constellation capture
-      const nearCursor = []
-      const cursorRadius = 155
+      // 2. Live orbiting Milky Way PSF stars
       for (let i = 0; i < orbitStars.length; i++) {
         const s = orbitStars[i]
         if (!reducedMotion) s.angle += s.speed
@@ -372,98 +347,13 @@ const AmbientBackground = () => {
         if (sx < -28 || sx > width + 28 || sy < -28 || sy > height + 28) continue
         if (rNow < curBh * 1.25) continue
 
-        let rippleBoost = 0
-        if (ripples.length > 0) {
-          for (let k = 0; k < ripples.length; k++) {
-            const rp = ripples[k]
-            const rd = Math.hypot(sx - rp.x, sy - rp.y)
-            if (Math.abs(rd - rp.radius) < 34) {
-              rippleBoost = Math.max(rippleBoost, rp.alpha * 0.42)
-            }
-          }
-        }
-
         const shimmer = reducedMotion ? 1 : 0.88 + 0.12 * Math.sin(tSec * s.twSpeed + s.phase)
-        ctx.globalAlpha = Math.min(1, s.alpha * shimmer * modeScale + rippleBoost)
+        ctx.globalAlpha = Math.min(1, s.alpha * shimmer * modeScale)
         const sprite = s.isHero ? heroSprites[s.colorIdx] : baseSprites[s.colorIdx]
-        const sz = s.spriteSize + rippleBoost * 3.5
+        const sz = s.spriteSize
         ctx.drawImage(sprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz)
-
-        if (!isCoarse && pointer.active && nearCursor.length < 18) {
-          const cd = Math.hypot(sx - pointer.x, sy - pointer.y)
-          if (cd < cursorRadius) {
-            nearCursor.push({ x: sx, y: sy, cd })
-          }
-        }
       }
       ctx.globalAlpha = 1
-
-      // Delicate desktop cursor constellation lines connecting nearest stars
-      if (!isCoarse && nearCursor.length > 1) {
-        const count = nearCursor.length
-        for (let i = 0; i < count; i++) {
-          const a = nearCursor[i]
-          const pStrength = 1 - a.cd / cursorRadius
-          ctx.beginPath()
-          ctx.moveTo(pointer.x, pointer.y)
-          ctx.lineTo(a.x, a.y)
-          ctx.strokeStyle = isDark
-            ? `rgba(186, 230, 253, ${pStrength * 0.16})`
-            : `rgba(30, 64, 175, ${pStrength * 0.12})`
-          ctx.lineWidth = 0.7
-          ctx.stroke()
-
-          for (let j = i + 1; j < count; j++) {
-            const b = nearCursor[j]
-            const dist = Math.hypot(a.x - b.x, a.y - b.y)
-            if (dist < 105) {
-              const link = (1 - dist / 105) * pStrength
-              ctx.beginPath()
-              ctx.moveTo(a.x, a.y)
-              ctx.lineTo(b.x, b.y)
-              ctx.strokeStyle = isDark
-                ? `rgba(255, 240, 204, ${link * 0.22})`
-                : `rgba(79, 70, 229, ${link * 0.15})`
-              ctx.lineWidth = 0.65
-              ctx.stroke()
-            }
-          }
-        }
-      }
-
-      // 2B. Steady swirling accretion plasma wisps spiraling silently into Sagittarius A*
-      ctx.save()
-      ctx.translate(cx, cy)
-      for (let i = 0; i < accretionWisps.length; i++) {
-        const w = accretionWisps[i]
-        if (!reducedMotion) {
-          const grav = 1 + Math.pow(bhRadius / Math.max(w.r, bhRadius), 1.55) * 1.9
-          w.angle += w.speed
-          w.r -= w.pull * grav
-          if (w.r < bhRadius * 0.96) {
-            w.r = bhRadius * (2.6 + Math.random() * 1.05)
-            w.angle = Math.random() * Math.PI * 2
-          }
-        }
-        const pr = w.r * zoom
-        const fadeEdge = Math.min(1, (w.r - bhRadius * 0.96) / (bhRadius * 0.36))
-        const a = w.alpha * fadeEdge * (isDark ? 1 : 0.45)
-        if (a <= 0.01) continue
-
-        ctx.beginPath()
-        ctx.arc(0, 0, pr, w.angle, w.angle + w.arcLen)
-        ctx.strokeStyle = isDark
-          ? (w.temp < 0.42
-              ? `rgba(255, 236, 190, ${a})`
-              : w.temp < 0.8
-                ? `rgba(245, 168, 66, ${a})`
-                : `rgba(194, 78, 22, ${a})`)
-          : `rgba(180, 83, 9, ${a})`
-        ctx.lineWidth = w.width * zoom
-        ctx.lineCap = 'round'
-        ctx.stroke()
-      }
-      ctx.restore()
 
       // 3. Stars silently spiraling into Sagittarius A* (gravitational redshift fade, ZERO flash)
       for (let i = 0; i < fallingStars.length; i++) {
@@ -516,28 +406,10 @@ const AmbientBackground = () => {
       }
       ctx.globalAlpha = 1
 
-      // 4. Celestial tap/click shockwave ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i]
-        rp.radius += 4.8
-        rp.alpha *= 0.966
-        if (rp.alpha < 0.015 || rp.radius > rp.maxRadius) {
-          ripples.splice(i, 1)
-          continue
-        }
-        ctx.beginPath()
-        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2)
-        ctx.strokeStyle = isDark
-          ? `rgba(245, 214, 152, ${rp.alpha * 0.24})`
-          : `rgba(30, 64, 175, ${rp.alpha * 0.20})`
-        ctx.lineWidth = 1.15
-        ctx.stroke()
-      }
-
-      // 5. Graceful bidirectional shooting stars in outer cosmos
+      // 4. Rare graceful shooting stars in outer cosmos
       if (!reducedMotion && time >= nextMeteorAt) {
         spawnMeteor()
-        nextMeteorAt = time + 3200 + Math.random() * 4000
+        nextMeteorAt = time + 4400 + Math.random() * 5000
       }
 
       for (let i = meteors.length - 1; i >= 0; i--) {
@@ -567,18 +439,9 @@ const AmbientBackground = () => {
         ctx.moveTo(tx, ty)
         ctx.lineTo(m.x, m.y)
         ctx.strokeStyle = grad
-        ctx.lineWidth = isDark ? 1.75 : 1.25
+        ctx.lineWidth = isDark ? 1.65 : 1.2
         ctx.lineCap = 'round'
         ctx.stroke()
-
-        // Soft glowing meteor head spark
-        const headGlow = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 4.5)
-        headGlow.addColorStop(0, `rgba(${isDark ? '255, 255, 255' : '30, 64, 175'}, ${fade * (isDark ? 0.85 : 0.55)})`)
-        headGlow.addColorStop(1, `rgba(${tailRgb}, 0)`)
-        ctx.fillStyle = headGlow
-        ctx.beginPath()
-        ctx.arc(m.x, m.y, 4.5, 0, Math.PI * 2)
-        ctx.fill()
       }
     }
 
@@ -601,21 +464,6 @@ const AmbientBackground = () => {
     const handleScroll = () => {
       scrollY = window.scrollY
       updateProgress()
-    }
-
-    const handleClick = (e) => {
-      if (reducedMotion) return
-      const target = e.target
-      if (target && target.closest && target.closest('a, button, input, textarea, canvas, [role="button"]')) {
-        return
-      }
-      ripples.push({
-        x: e.clientX,
-        y: e.clientY,
-        radius: 8,
-        maxRadius: Math.min(380, width * 0.42),
-        alpha: 0.78,
-      })
     }
 
     const handleVisibility = () => {
@@ -642,7 +490,6 @@ const AmbientBackground = () => {
 
     window.addEventListener('resize', resize, { passive: true })
     window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('click', handleClick, { passive: true })
     if (!isCoarse) {
       window.addEventListener('mousemove', handleMouseMove, { passive: true })
       document.addEventListener('mouseleave', handleMouseLeave)
@@ -654,7 +501,6 @@ const AmbientBackground = () => {
       themeObserver.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('click', handleClick)
       if (!isCoarse) {
         window.removeEventListener('mousemove', handleMouseMove)
         document.removeEventListener('mouseleave', handleMouseLeave)

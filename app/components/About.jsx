@@ -99,7 +99,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
             whileHover={{ y: -5 }}
-            className='p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-lg relative overflow-hidden group transition-shadow'
+            className='p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm hover:shadow-lg relative overflow-hidden group transition-shadow'
           >
             <div className='absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 group-hover:bg-cyan-500/10 rounded-full blur-xl transition-all' />
             <div className='text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 dark:from-blue-400 dark:via-cyan-300 dark:to-teal-300 mb-1'>
@@ -125,7 +125,7 @@ const About = () => {
           transition={{ duration: 0.7 }}
           className='lg:col-span-6 flex flex-col gap-6'
         >
-          <div className='relative rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm'>
+          <div className='relative rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm'>
             <div className='flex items-center gap-4 mb-6'>
               <div className='relative w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-cyan-400/80 shadow-md'>
                 <Image

@@ -242,7 +242,7 @@ const Work = () => {
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
               whileHover={{ y: -8 }}
-              className='group rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col overflow-hidden'
+              className='group rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col overflow-hidden'
             >
               {/* Project Image Banner */}
               <div className='relative w-full h-48 sm:h-56 bg-slate-950 overflow-hidden'>

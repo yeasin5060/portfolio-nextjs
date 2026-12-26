@@ -87,7 +87,7 @@ const Services = () => {
             viewport={{ once: true }}
             transition={{ delay: index * 0.12 }}
             whileHover={{ y: -8 }}
-            className='group p-5 sm:p-7 lg:p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col justify-between relative overflow-hidden'
+            className='group p-5 sm:p-7 lg:p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm hover:shadow-xl hover:border-cyan-400/70 transition-all flex flex-col justify-between relative overflow-hidden'
           >
             {/* Top Glow bar */}
             <div className='absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity' />

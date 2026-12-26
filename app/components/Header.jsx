@@ -27,21 +27,6 @@ const Header = () => {
 
   return (
     <section id='top' className='relative isolate w-full max-w-7xl mx-auto min-h-[100svh] sm:min-h-[94svh] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-14 sm:pb-20 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-12 lg:gap-14 overflow-x-clip'>
-      {/* Subtle Ambient Background Depth */}
-      <motion.div
-        aria-hidden='true'
-        animate={{ y: [0, -16, 0], x: [0, 12, 0], scale: [1, 1.06, 1] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className='pointer-events-none absolute top-[14%] left-[2%] -z-10 h-80 w-80 rounded-full bg-sky-500/[0.06] dark:bg-sky-400/[0.07] blur-[110px]'
-      />
-      <motion.div
-        aria-hidden='true'
-        animate={{ y: [0, 18, 0], x: [0, -14, 0], scale: [1, 1.08, 1] }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className='pointer-events-none absolute bottom-[10%] right-[5%] -z-10 h-96 w-96 rounded-full bg-indigo-500/[0.05] dark:bg-indigo-400/[0.07] blur-[130px]'
-      />
-      <div className='pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#0f172a08_1px,transparent_1px),linear-gradient(to_bottom,#0f172a08_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_65%,transparent_100%)]' />
-
       {/* Left Column: Bio & Calls to Action */}
       <div className='flex-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 z-10 max-w-2xl'>
         {/* Availability Status Badge */}

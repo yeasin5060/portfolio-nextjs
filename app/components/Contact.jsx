@@ -104,7 +104,7 @@ const Contact = () => {
           className='lg:col-span-5 flex flex-col gap-5'
         >
           {/* Email Direct Card */}
-          <div className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm relative overflow-hidden'>
+          <div className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm relative overflow-hidden'>
             <div className='flex items-center justify-between mb-4'>
               <span className='text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300'>
                 Direct Email
@@ -128,7 +128,7 @@ const Contact = () => {
           </div>
 
           {/* Social Profiles Card */}
-          <div className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm'>
+          <div className='p-6 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm'>
             <h3 className='text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300 mb-4'>
               Professional Profiles
             </h3>
@@ -202,7 +202,7 @@ const Contact = () => {
         >
           <form
             onSubmit={onSubmit}
-            className='p-5 sm:p-7 lg:p-9 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm space-y-5'
+            className='p-5 sm:p-7 lg:p-9 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/88 dark:bg-slate-900/72 backdrop-blur-sm shadow-sm space-y-5'
           >
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
               <div>
