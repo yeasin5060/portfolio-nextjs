@@ -19,10 +19,27 @@ import ElasticAvatar from './ElasticAvatar'
 const Header = () => {
   const [copiedEmail, setCopiedEmail] = useState(false)
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText('yeasin.dev01@gmail.com')
-    setCopiedEmail(true)
-    setTimeout(() => setCopiedEmail(false), 2000)
+  const copyEmail = async () => {
+    const email = 'yeasin.dev01@gmail.com'
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email)
+      } else {
+        const input = document.createElement('textarea')
+        input.value = email
+        input.setAttribute('readonly', '')
+        input.style.position = 'fixed'
+        input.style.opacity = '0'
+        document.body.appendChild(input)
+        input.select()
+        document.execCommand('copy')
+        document.body.removeChild(input)
+      }
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      setCopiedEmail(false)
+    }
   }
 
   return (
@@ -112,7 +129,7 @@ const Header = () => {
             rel='noopener noreferrer'
             className='px-6 sm:px-7 py-3.5 border border-slate-300 dark:border-white/15 hover:border-cyan-400 bg-white/85 dark:bg-slate-900/70 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-medium rounded-full flex items-center justify-center gap-2.5 backdrop-blur-md shadow-sm transition-all text-sm sm:text-base hover:-translate-y-0.5'
           >
-            <Image className='w-4 h-4' src={assets.download_icon} alt='' />
+            <Image className='w-4 h-4 dark:invert' src={assets.download_icon} alt='' />
             <span>Download Resume</span>
           </a>
 

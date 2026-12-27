@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import React from 'react'
-import { motion } from 'motion/react'
 
 /**
  * Footer - Premium modern minimalist footer

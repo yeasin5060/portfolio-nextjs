@@ -49,15 +49,20 @@ const ElasticAvatar = ({
 }) => {
     const canvasRef = useRef(null)
     const containerRef = useRef(null)
+    const audioCtxRef = useRef(null)
+    const reticleTimerRef = useRef(null)
     const [isReady, setIsReady] = useState(false)
     const [reticle, setReticle] = useState({ visible: false, x: 0, y: 0 })
 
-    // Procedural Web Audio boing synthesizer
+    // Procedural Web Audio boing synthesizer (reuses a single AudioContext to prevent browser limit errors)
     const playBoingSound = useCallback((intensity = 1) => {
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext
             if (!AudioCtx) return
-            const ctx = new AudioCtx()
+            if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
+                audioCtxRef.current = new AudioCtx()
+            }
+            const ctx = audioCtxRef.current
             if (ctx.state === 'suspended') {
                 ctx.resume()
             }
@@ -133,6 +138,10 @@ const ElasticAvatar = ({
 
                 plush.on('grab', (data) => {
                     isGrabbing = true
+                    if (reticleTimerRef.current) {
+                        clearTimeout(reticleTimerRef.current)
+                        reticleTimerRef.current = null
+                    }
                     if (data && data.clientX !== undefined) {
                         const rect = container.getBoundingClientRect()
                         setReticle({ visible: true, x: data.clientX - rect.left, y: data.clientY - rect.top })
@@ -141,6 +150,10 @@ const ElasticAvatar = ({
 
                 plush.on('release', ({ pulled, cancelled }) => {
                     isGrabbing = false
+                    if (reticleTimerRef.current) {
+                        clearTimeout(reticleTimerRef.current)
+                        reticleTimerRef.current = null
+                    }
                     setReticle({ visible: false, x: 0, y: 0 })
                     if (!cancelled && pulled > 0.04) {
                         playBoingSound(pulled * 3.5)
@@ -150,12 +163,16 @@ const ElasticAvatar = ({
                 plush.on('tap', (data) => {
                     playBoingSound(0.85)
                     if (data && data.u !== undefined && data.v !== undefined) {
+                        if (reticleTimerRef.current) clearTimeout(reticleTimerRef.current)
                         const pad = 0.22
                         const curSize = container.getBoundingClientRect().width || size
                         const x = ((data.u + pad) / (1 + 2 * pad)) * curSize
                         const y = ((data.v + pad) / (1 + 2 * pad)) * curSize
                         setReticle({ visible: true, x, y })
-                        setTimeout(() => setReticle({ visible: false, x: 0, y: 0 }), 320)
+                        reticleTimerRef.current = setTimeout(() => {
+                            setReticle({ visible: false, x: 0, y: 0 })
+                            reticleTimerRef.current = null
+                        }, 320)
                     }
                 })
             })
@@ -165,6 +182,10 @@ const ElasticAvatar = ({
 
         return () => {
             isCancelled = true
+            if (reticleTimerRef.current) {
+                clearTimeout(reticleTimerRef.current)
+                reticleTimerRef.current = null
+            }
             window.removeEventListener('pointermove', handlePointerMove)
             window.removeEventListener('pointerup', handlePointerUp)
             window.removeEventListener('pointercancel', handlePointerUp)
@@ -172,6 +193,10 @@ const ElasticAvatar = ({
                 try {
                     plushInstance.destroy()
                 } catch (_) {}
+            }
+            if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+                audioCtxRef.current.close().catch(() => {})
+                audioCtxRef.current = null
             }
         }
     }, [playBoingSound, size])

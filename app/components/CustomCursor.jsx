@@ -29,7 +29,7 @@ const CustomCursor = () => {
         return
       }
 
-      if (!isVisible) setIsVisible(true)
+      setIsVisible((prev) => (prev ? prev : true))
       const isInteractive = target && target.closest && target.closest('a, button, input, textarea, [role="button"]')
       setIsHoveringInteractive(!!isInteractive)
     }
@@ -37,7 +37,7 @@ const CustomCursor = () => {
     const handleMouseLeave = () => setIsVisible(false)
     const handleMouseEnter = () => setIsVisible(true)
 
-    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
     document.addEventListener('mouseleave', handleMouseLeave)
     document.addEventListener('mouseenter', handleMouseEnter)
 
@@ -46,7 +46,7 @@ const CustomCursor = () => {
       document.removeEventListener('mouseleave', handleMouseLeave)
       document.removeEventListener('mouseenter', handleMouseEnter)
     }
-  }, [isVisible])
+  }, [])
 
   if (!isVisible) return null
 

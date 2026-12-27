@@ -16,10 +16,27 @@ const Contact = () => {
   const [status, setStatus] = useState({ state: 'idle', message: '' })
   const [copiedEmail, setCopiedEmail] = useState(false)
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText('yeasin.dev01@gmail.com')
-    setCopiedEmail(true)
-    setTimeout(() => setCopiedEmail(false), 2000)
+  const copyEmail = async () => {
+    const email = 'yeasin.dev01@gmail.com'
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email)
+      } else {
+        const input = document.createElement('textarea')
+        input.value = email
+        input.setAttribute('readonly', '')
+        input.style.position = 'fixed'
+        input.style.opacity = '0'
+        document.body.appendChild(input)
+        input.select()
+        document.execCommand('copy')
+        document.body.removeChild(input)
+      }
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      setCopiedEmail(false)
+    }
   }
 
   const onSubmit = async (event) => {
