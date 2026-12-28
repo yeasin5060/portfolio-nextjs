@@ -24,8 +24,36 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "Yeasin Munshi | MERN Stack Developer",
-  description: "Portfolio of Yeasin Munshi, a MERN Stack Developer based in Dhaka, Bangladesh.",
+  title: "Yeasin Munshi | MERN Stack & Full Stack Developer",
+  description:
+    "Portfolio of Yeasin Munshi, a MERN Stack & Full Stack Developer based in Dhaka, Bangladesh specializing in React, Next.js, Node.js, Express, and MongoDB.",
+  keywords: [
+    "Yeasin Munshi",
+    "MERN Stack Developer",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "React Developer",
+    "Bangladesh",
+    "Dhaka",
+  ],
+  authors: [{ name: "Yeasin Munshi" }],
+  openGraph: {
+    title: "Yeasin Munshi | MERN Stack & Full Stack Developer",
+    description:
+      "Explore full-stack web applications, ERP systems, eCommerce platforms, and interactive experiences built with React, Next.js, Node.js, and MongoDB.",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yeasin Munshi | MERN Stack & Full Stack Developer",
+    description:
+      "MERN Stack & Full Stack Developer crafting fast, scalable web applications.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {

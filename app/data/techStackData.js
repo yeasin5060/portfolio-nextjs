@@ -31,25 +31,13 @@ export const techStack = [
     experience: '1.5+ Years',
     description: 'App Router, Server Components, SSR/SSG, Turbopack, and full-stack API routes.',
     icon: (
-      <svg viewBox="0 0 180 180" className="w-full h-full" fill="currentColor">
-        <mask height="180" id="nextMask" maskUnits="userSpaceOnUse" width="180" x="0" y="0" style={{ maskType: 'alpha' }}>
-          <circle cx="90" cy="90" fill="black" r="90" />
-        </mask>
-        <g mask="url(#nextMask)">
-          <circle cx="90" cy="90" data-theme="dark" fill="black" r="90" stroke="white" strokeWidth="6" />
-          <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="url(#paint0_linear)" />
-          <rect fill="url(#paint1_linear)" height="72" width="12" x="115" y="54" />
-        </g>
-        <defs>
-          <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear" x1="109" x2="144.5" y1="116.5" y2="160.5">
-            <stop stopColor="white" />
-            <stop offset="1" stopColor="white" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient gradientUnits="userSpaceOnUse" id="paint1_linear" x1="121" x2="120.799" y1="54" y2="106.875">
-            <stop stopColor="white" />
-            <stop offset="1" stopColor="white" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+      <svg viewBox="0 0 180 180" className="w-full h-full" aria-hidden="true">
+        <circle cx="90" cy="90" r="87" fill="#000000" stroke="#ffffff" strokeWidth="6" />
+        <path
+          d="M66 126V56h12v52l53 60a86 86 0 0 1-14 5L66 74v52H54V56h12z"
+          fill="#ffffff"
+        />
+        <rect x="114" y="56" width="12" height="58" fill="#ffffff" />
       </svg>
     )
   },
@@ -201,13 +189,13 @@ export const techStack = [
   {
     name: 'Socket.IO',
     category: 'Backend',
-    color: '#010101',
-    bgGlow: 'rgba(1, 1, 1, 0.25)',
+    color: '#64748b',
+    bgGlow: 'rgba(100, 116, 139, 0.25)',
     level: 'Proficient',
     experience: '1+ Years',
     description: 'Bi-directional real-time communication, chat rooms, broadcast events, online presence.',
     icon: (
-      <svg viewBox="0 0 24 24" className="w-full h-full" fill="#010101">
+      <svg viewBox="0 0 24 24" className="w-full h-full text-slate-900 dark:text-white" fill="currentColor" aria-hidden="true">
         <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.836 12.836l-2.072 2.072-1.768-1.768 1.188-1.188a1.66 1.66 0 0 0-1.184-.488h-3.99a1.66 1.66 0 0 0-1.66 1.66v2.332h-2.5V13.12a4.16 4.16 0 0 1 4.16-4.16h3.99c1.096 0 2.09.444 2.808 1.162l1.028-1.028 2.072 2.072-2.072 1.67z"/>
       </svg>
     )
@@ -245,13 +233,13 @@ export const techStack = [
   {
     name: 'Prisma',
     category: 'Database',
-    color: '#2D3748',
-    bgGlow: 'rgba(45, 55, 72, 0.2)',
+    color: '#64748b',
+    bgGlow: 'rgba(100, 116, 139, 0.2)',
     level: 'Intermediate',
     experience: '1+ Years',
     description: 'Type-safe database ORM, schema migrations, relations, query generation.',
     icon: (
-      <svg viewBox="0 0 24 24" className="w-full h-full" fill="#2D3748">
+      <svg viewBox="0 0 24 24" className="w-full h-full text-slate-800 dark:text-slate-100" fill="currentColor" aria-hidden="true">
         <path d="M21.728 17.728L13.714 1.488a1.92 1.92 0 0 0-3.428 0L2.272 17.728a1.92 1.92 0 0 0 1.714 2.768h16.028a1.92 1.92 0 0 0 1.714-2.768zM12 4.8l6.4 13.2H5.6L12 4.8z"/>
       </svg>
     )

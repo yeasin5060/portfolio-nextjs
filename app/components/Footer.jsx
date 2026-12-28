@@ -38,6 +38,7 @@ const Footer = () => {
 
           {/* Back to top button */}
           <button
+            type='button'
             onClick={scrollToTop}
             className='p-3 rounded-full border border-slate-200 dark:border-white/10 hover:border-cyan-400 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-cyan-500 transition-all shadow-sm'
             title='Scroll to top'
@@ -51,7 +52,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className='pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400'>
-          <p>&copy; {new Date().getFullYear()} Yeasin Munshi. Built with Next.js, React 19 &amp; Tailwind CSS.</p>
+          <p>&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Yeasin Munshi. Built with Next.js, React 19 &amp; Tailwind CSS.</p>
 
           <div className='flex items-center gap-6'>
             <Link

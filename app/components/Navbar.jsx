@@ -110,6 +110,7 @@ const Navbar = () => {
                 <div className='flex items-center gap-3'>
                     {/* Theme Toggle */}
                     <button
+                        type='button'
                         className='rounded-full p-2.5 cursor-pointer transition-colors hover:bg-cyan-400/10 border border-transparent hover:border-cyan-400/20'
                         onClick={toggleTheme}
                         aria-label='Toggle light and dark mode'
@@ -144,6 +145,7 @@ const Navbar = () => {
 
                     {/* Mobile Hamburger Button */}
                     <button
+                        type='button'
                         className='block lg:hidden ml-1 rounded-full p-2 hover:bg-cyan-400/10 transition-colors'
                         onClick={isMenuOpen ? closeMenu : openMenu}
                         aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -166,6 +168,7 @@ const Navbar = () => {
                 {/* Mobile Menu Backdrop */}
                 {isMenuOpen && (
                     <button
+                        type='button'
                         aria-label='Close navigation menu'
                         onClick={closeMenu}
                         className='fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm lg:hidden'
@@ -187,6 +190,7 @@ const Navbar = () => {
                     <li><Link className='text-lg font-medium hover:text-cyan-500' href='#contact' onClick={closeMenu}>Contact</Link></li>
                     <li className='mt-4 border-t border-current/10 pt-6'>
                         <button
+                            type='button'
                             onClick={() => { toggleTheme(); closeMenu(); }}
                             className='text-sm text-cyan-600 dark:text-cyan-400 font-semibold'
                         >

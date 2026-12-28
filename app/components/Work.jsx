@@ -14,7 +14,7 @@ import { motion, AnimatePresence } from 'motion/react'
  * - Technology stack pill badges
  * - Direct Live Demo & GitHub repository links
  */
-// Projects list: 4 new projects placed at the beginning as requested
+// Featured projects list (newest flagship projects listed first)
   const projects = [
     {
       id: 'bangladesh-china-club-erp',
@@ -213,6 +213,7 @@ const Work = () => {
         <div className='flex flex-wrap items-center justify-center gap-2 mt-8'>
           {categories.map((cat) => (
             <button
+              type='button'
               key={cat}
               onClick={() => setActiveFilter(cat)}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${

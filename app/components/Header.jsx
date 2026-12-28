@@ -3,7 +3,7 @@
 import { assets } from '@/assets/assets'
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import ElasticAvatar from './ElasticAvatar'
 
@@ -18,6 +18,13 @@ import ElasticAvatar from './ElasticAvatar'
  */
 const Header = () => {
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const copyTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   const copyEmail = async () => {
     const email = 'yeasin.dev01@gmail.com'
@@ -36,7 +43,8 @@ const Header = () => {
         document.body.removeChild(input)
       }
       setCopiedEmail(true)
-      setTimeout(() => setCopiedEmail(false), 2000)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2000)
     } catch {
       setCopiedEmail(false)
     }
@@ -135,6 +143,7 @@ const Header = () => {
 
           {/* Quick Copy Email */}
           <button
+            type='button'
             onClick={copyEmail}
             className='px-4 py-3 sm:py-3.5 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/55 hover:bg-white dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center justify-center gap-2 transition-all shadow-sm'
             title='Copy email address'

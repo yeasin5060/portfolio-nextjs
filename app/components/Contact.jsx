@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import Link from 'next/link'
 
@@ -15,6 +15,13 @@ import Link from 'next/link'
 const Contact = () => {
   const [status, setStatus] = useState({ state: 'idle', message: '' })
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const copyTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   const copyEmail = async () => {
     const email = 'yeasin.dev01@gmail.com'
@@ -33,7 +40,8 @@ const Contact = () => {
         document.body.removeChild(input)
       }
       setCopiedEmail(true)
-      setTimeout(() => setCopiedEmail(false), 2000)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2000)
     } catch {
       setCopiedEmail(false)
     }
@@ -127,6 +135,7 @@ const Contact = () => {
                 Direct Email
               </span>
               <button
+                type='button'
                 onClick={copyEmail}
                 className='text-xs px-2.5 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-500 transition-colors'
               >
@@ -223,12 +232,14 @@ const Contact = () => {
           >
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
               <div>
-                <label className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
+                <label htmlFor='contact-name' className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
                   Your Name
                 </label>
                 <input
+                  id='contact-name'
                   type='text'
                   name='name'
+                  autoComplete='name'
                   required
                   placeholder='John Doe'
                   className='w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
@@ -236,12 +247,14 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
+                <label htmlFor='contact-email' className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
                   Your Email
                 </label>
                 <input
+                  id='contact-email'
                   type='email'
                   name='email'
+                  autoComplete='email'
                   required
                   placeholder='john@example.com'
                   className='w-full px-4 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 outline-none transition-all'
@@ -250,10 +263,11 @@ const Contact = () => {
             </div>
 
             <div>
-              <label className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
+              <label htmlFor='contact-subject' className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
                 Subject
               </label>
               <input
+                id='contact-subject'
                 type='text'
                 name='subject'
                 required
@@ -263,10 +277,11 @@ const Contact = () => {
             </div>
 
             <div>
-              <label className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
+              <label htmlFor='contact-message' className='block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5 uppercase tracking-wider'>
                 Your Message
               </label>
               <textarea
+                id='contact-message'
                 name='message'
                 required
                 rows='5'
